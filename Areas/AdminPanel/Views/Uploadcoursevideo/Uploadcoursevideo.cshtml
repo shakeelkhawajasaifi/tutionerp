@@ -1,0 +1,182 @@
+﻿@model IEnumerable<ErpsoftwareTution.Areas.AdminPanel.Models.UploadCoursevideos>
+@using ErpsoftwareTution.Areas.AdminPanel.Models
+@{
+    ViewData["Title"] = "Course Videos";
+    var courseList = ViewBag.CourseList as SelectList;
+    int selectedCourseId = ViewBag.SelectedCourseId ?? 0;
+    string selectedCourseName = ViewBag.SelectedCourseName ?? "All Courses";
+    int total = Model.Count();
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Aapki CSS File yahan call hogi -->
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<div class="cm cm-fit" id="videoPage">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cm-toast" id="cmToast" role="status">
+            <span>@TempData["Success"]</span>
+            <button type="button" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    }
+
+    <!-- HEADER -->
+    <header class="cm-head">
+        <div>
+            <h1>Course Name: @selectedCourseName</h1>
+            <p>Add video links from Gumlet and manage their display order.</p>
+        </div>
+        <div class="tm-side">
+            <div class="cm-count"><b class="num">@total</b> videos</div>
+            <!-- Add Video Button (Agar course select hai tabhi dikhe) -->
+            @if (selectedCourseId > 0)
+            {
+                <button type="button" class="tm-add" data-bs-toggle="modal" data-bs-target="#videoModal">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14" /></svg>
+                    Add Video
+                </button>
+            }
+        </div>
+    </header>
+
+    <!-- FILTER (Course Dropdown) -->
+    <div class="cm-tools" style="display: flex; gap: 10px;">
+        <form method="get" asp-action="Uploadcoursevideo" style="display: flex; gap: 10px; width: 100%; max-width: 400px;">
+            <select name="courseId" class="form-select" onchange="this.form.submit()">
+                <option value="0">-- Select a Course to view/add videos --</option>
+                @if (courseList != null)
+                {
+                    foreach (var c in courseList)
+                    {
+                        <option value="@c.Value" selected="@(c.Value == selectedCourseId.ToString() ? "selected" : null)">
+                            @c.Text
+                        </option>
+                    }
+                }
+            </select>
+        </form>
+    </div>
+
+    <!-- LIST OF VIDEOS -->
+    <section aria-label="Course Videos">
+        @if (selectedCourseId > 0 && total > 0)
+        {
+            <div class="tm-head tm-cols" style="--cols: 2.2rem minmax(0,2fr) minmax(0,1.5fr) minmax(0,1fr) 8.5rem;" aria-hidden="true">
+                <span>#</span>
+                <span>Video Title</span>
+                <span>Duration</span>
+                <span>Status</span>
+                <span class="tm-actions">Actions</span>
+            </div>
+
+            <div class="cm-list">
+                @foreach (var video in Model)
+                {
+                    <article class="cm-row" style="--cols: 2.2rem minmax(0,2fr) minmax(0,1.5fr) minmax(0,1fr) 8.5rem;">
+                        <div class="cm-badge num">@video.DisplayOrder</div>
+                        <div class="tm-cell teacher" data-label="Title">@video.VideoTitle</div>
+                        <div class="tm-cell" data-label="Duration">@(string.IsNullOrEmpty(video.VideoDuration) ? "N/A" : video.VideoDuration)</div>
+                        <div class="tm-cell" data-label="Status">
+                            @if(video.IsFreePreview) { <span class="badge bg-success">Free Demo</span> }
+                            else { <span class="badge bg-secondary">Paid</span> }
+                        </div>
+                        <div class="cm-acts">
+                            <!-- Preview Link (Gumlet URL) -->
+                            <a href="@video.VideoUrl" target="_blank" class="cm-act">Play</a>
+                            
+                            <!-- Delete Button -->
+                            <form asp-action="Delete" method="post" onsubmit="return confirm('Are you sure you want to delete this video?');" style="display:inline;">
+                                <input type="hidden" name="id" value="@video.courseVideoId" />
+                                <input type="hidden" name="courseId" value="@selectedCourseId" />
+                                <button type="submit" class="cm-act del">Delete</button>
+                            </form>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else if (selectedCourseId > 0)
+        {
+            <div class="cm-empty"><b>No videos yet</b>Click "Add Video" to add your first video for this course.</div>
+        }
+        else
+        {
+            <div class="cm-empty"><b>Select a course</b>Choose a course from the dropdown above to manage videos.</div>
+        }
+    </section>
+</div>
+
+<!-- ADD VIDEO MODAL (POPUP) -->
+<div class="modal fade cm-modal" id="videoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="cm-form-top">
+                <h2>Add New Video</h2>
+                <small>Paste the Gumlet video URL below.</small>
+                <button type="button" class="cm-x" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body cm-form-body">
+                <form asp-action="Create" method="post" class="d-grid gap-2">
+                    
+                    <!-- Hidden Course ID -->
+                    <input type="hidden" name="courseId" value="@selectedCourseId" />
+
+                    <div>
+                        <label for="VideoTitle">Video Title</label>
+                        <input type="text" name="VideoTitle" id="VideoTitle" class="form-control" placeholder="e.g. Maths - Chapter 1" required autocomplete="off" />
+                    </div>
+
+                    <div>
+                        <label for="VideoUrl">Gumlet Video URL / Embed Link</label>
+                        <input type="url" name="VideoUrl" id="VideoUrl" class="form-control" placeholder="https://play.gumlet.io/embed/..." required autocomplete="off" />
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <label for="VideoDuration">Duration (Optional)</label>
+                            <input type="text" name="VideoDuration" id="VideoDuration" class="form-control" placeholder="e.g. 45 mins" />
+                        </div>
+                        <div>
+                            <label for="DisplayOrder">Order No.</label>
+                            <input type="number" name="DisplayOrder" id="DisplayOrder" class="form-control" value="@(total + 1)" required min="1" />
+                        </div>
+                    </div>
+
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" name="IsFreePreview" value="true" id="IsFreePreview">
+                        <label class="form-check-label" for="IsFreePreview">
+                            Is this a Free Preview / Demo?
+                        </label>
+                    </div>
+
+                    <div class="mt-1">
+                        <button type="submit" class="cm-btn">Save Video</button>
+                        <a href="#" class="cm-cancel" data-bs-dismiss="modal">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Toast auto-hide
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+
+        // Adjust height for the fit layout
+        function fitPage() {
+            var el = document.getElementById('videoPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(360, window.innerHeight - top) + 'px');
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+        window.addEventListener('load', fitPage);
+    </script>
+}

@@ -1,0 +1,307 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+            :root {
+                --ink: #221F3B;
+                --ink-soft: #322D57;
+                --parchment: #FAF6EE;
+                --amber: #E4A121;
+                --slate: #4B4664;
+                --card: #FFFFFF;
+                --line: #E7E1D3;
+                --sidebar-w: 240px;
+                --header-h: 64px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html, body {
+                margin: 0;
+                height: 100%;
+            }
+
+            body {
+                background: var(--parchment);
+                color: var(--ink);
+                font-family: 'Inter', sans-serif;
+            }
+
+            h1, h2, h3, .brand {
+                font-family: 'Fraunces', serif;
+            }
+
+            a {
+                color: var(--ink);
+            }
+
+            /* ---------- Shell grid: sidebar + header + content ---------- */
+            .shell {
+                display: grid;
+                grid-template-columns: var(--sidebar-w) 1fr;
+                grid-template-rows: var(--header-h) 1fr auto;
+                grid-template-areas:
+                    "sidebar header"
+                    "sidebar main"
+                    "sidebar footer";
+                min-height: 100vh;
+            }
+
+            /* ---------- Sidebar ---------- */
+            .sidebar {
+                grid-area: sidebar;
+                background: var(--ink);
+                padding: 0 0 24px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .sidebar-brand {
+                color: #fff;
+                text-decoration: none;
+                display: flex;
+                align-items: baseline;
+                gap: 8px;
+                padding: 20px 24px;
+                font-size: 19px;
+                font-weight: 500;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+            }
+
+                .sidebar-brand span.mark {
+                    font-family: 'Inter', sans-serif;
+                    font-weight: 600;
+                    font-size: 12px;
+                    color: var(--ink);
+                    background: var(--amber);
+                    padding: 3px 7px;
+                    border-radius: 3px;
+                    letter-spacing: 0.5px;
+                }
+
+            .sidebar-label {
+                color: #8D89A8;
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                padding: 20px 24px 8px;
+            }
+
+            .sidebar-nav {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                flex: 1;
+            }
+
+                .sidebar-nav a {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    color: #C9C5DD;
+                    text-decoration: none;
+                    font-size: 14.5px;
+                    font-weight: 500;
+                    padding: 11px 24px;
+                    border-left: 3px solid transparent;
+                    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+                }
+
+                    .sidebar-nav a:hover {
+                        background: rgba(255,255,255,0.05);
+                        color: #fff;
+                    }
+
+                    .sidebar-nav a.active {
+                        background: rgba(228,161,33,0.12);
+                        color: #fff;
+                        border-left-color: var(--amber);
+                    }
+
+                .sidebar-nav .dot {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: currentColor;
+                    opacity: 0.6;
+                    flex-shrink: 0;
+                }
+
+            /* ---------- Header ---------- */
+            .topheader {
+                grid-area: header;
+                background: var(--card);
+                border-bottom: 1px solid var(--line);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 28px;
+            }
+
+                .topheader .page-title {
+                    font-size: 15px;
+                    font-weight: 600;
+                    color: var(--slate);
+                }
+
+                .topheader .user-chip {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 13.5px;
+                    color: var(--slate);
+                }
+
+                    .topheader .user-chip .avatar {
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 50%;
+                        background: var(--amber);
+                        color: var(--ink);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-family: 'Fraunces', serif;
+                        font-weight: 600;
+                        font-size: 13px;
+                    }
+
+            /* ---------- Main content ---------- */
+            .main-content {
+                grid-area: main;
+                padding: 32px 28px;
+            }
+
+            .card {
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                box-shadow: 0 1px 2px rgba(34, 31, 59, 0.04);
+            }
+
+            .btn-primary {
+                background: var(--ink);
+                border-color: var(--ink);
+            }
+
+                .btn-primary:hover {
+                    background: var(--ink-soft);
+                    border-color: var(--ink-soft);
+                }
+
+            /* ---------- Footer ---------- */
+            .site-footer {
+                grid-area: footer;
+                background: var(--card);
+                border-top: 1px solid var(--line);
+                padding: 16px 28px;
+                text-align: center;
+                font-size: 13px;
+                color: var(--slate);
+            }
+
+            /* ---------- Mobile ---------- */
+            @@media (max-width: 860px) {
+                .shell {
+                    grid-template-columns: 1fr;
+                    grid-template-areas:
+                        "header"
+                        "main"
+                        "footer";
+                }
+
+                .sidebar {
+                    display: none;
+                }
+
+                .topheader {
+                    padding: 0 16px;
+                }
+
+                .main-content {
+                    padding: 24px 16px;
+                }
+            }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    @{
+        string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    }
+
+    <div class="shell">
+
+        <aside class="sidebar">
+            <a class="sidebar-brand" asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="Studentlogin">
+                Student Portal <span class="mark">SP</span>
+            </a>
+
+            <div class="sidebar-label">Account</div>
+            <ul class="sidebar-nav">
+                <li>
+                    <a asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="StudentRegistration"
+                       class="@(currentAction == "StudentRegistration" ? "active" : "")">
+                        <span class="dot"></span> Register
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="Studentlogin"
+                       class="@(currentAction == "Studentlogin" ? "active" : "")">
+                        <span class="dot"></span> Login
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-label">Site</div>
+            <ul class="sidebar-nav">
+                <li><a asp-area="" asp-controller="Home" asp-action="Index"><span class="dot"></span> Home</a></li>
+                <li><a asp-area="" asp-controller="Home" asp-action="Privacy"><span class="dot"></span> Privacy</a></li>
+            </ul>
+        </aside>
+
+        <header class="topheader">
+            <span class="page-title">@ViewData["Title"]</span>
+            <div class="user-chip">
+                @if (Context.Session.GetString("StudentEmail") != null)
+                {
+                    <span class="avatar">@Context.Session.GetString("StudentEmail")!.Substring(0, 1).ToUpper()</span>
+                    <span>@Context.Session.GetString("StudentEmail")</span>
+                    <a asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="Logout" class="ms-2">Logout</a>
+                }
+                else
+                {
+                    <span>Guest</span>
+                }
+            </div>
+        </header>
+
+        <main class="main-content">
+            @RenderBody()
+        </main>
+
+        <footer class="site-footer">
+            &copy; @DateTime.Now.Year &middot; ErpsoftwareTution Student Portal
+        </footer>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

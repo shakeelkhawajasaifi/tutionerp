@@ -1,0 +1,190 @@
+﻿@model IEnumerable<ErpsoftwareTution.Areas.AdminPanel.Models.PdfNotes>
+@using ErpsoftwareTution.Areas.AdminPanel.Models
+@{
+    ViewData["Title"] = "PDF Notes";
+    var courseList = ViewBag.CourseList as SelectList;
+    int selectedCourseId = ViewBag.SelectedCourseId ?? 0;
+    string selectedCourseName = ViewBag.SelectedCourseName ?? "All Courses";
+    int total = Model.Count();
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<div class="cm cm-fit" id="pdfPage">
+    @if (TempData["Success"] != null)
+    {
+        <div class="cm-toast" id="cmToast" role="status">
+            <span>@TempData["Success"]</span>
+            <button type="button" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    }
+
+    <!-- HEADER -->
+    <header class="cm-head">
+        <div>
+            <h1>PDF Notes: @selectedCourseName</h1>
+            <p>Upload study materials and notes for students.</p>
+        </div>
+        <div class="tm-side">
+            <div class="cm-count"><b class="num">@total</b> files</div>
+            @if (selectedCourseId > 0)
+            {
+                <button type="button" class="tm-add" data-bs-toggle="modal" data-bs-target="#pdfModal">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14" /></svg>
+                    Upload PDF
+                </button>
+            }
+        </div>
+    </header>
+
+    <!-- FILTER -->
+    <div class="cm-tools" style="display: flex; gap: 10px;">
+        <form method="get" asp-action="Pdfnotes" style="display: flex; gap: 10px; width: 100%; max-width: 400px;">
+            <select name="courseId" class="form-select" onchange="this.form.submit()">
+                <option value="0">-- Select a Course to view/add PDFs --</option>
+                @if (courseList != null)
+                {
+                    foreach (var c in courseList)
+                    {
+                        <option value="@c.Value" selected="@(c.Value == selectedCourseId.ToString() ? "selected" : null)">
+                            @c.Text
+                        </option>
+                    }
+                }
+            </select>
+        </form>
+    </div>
+
+    <!-- LIST -->
+    <section aria-label="PDF List">
+        @if (selectedCourseId > 0 && total > 0)
+        {
+            <div class="tm-head tm-cols" style="--cols: 2.2rem minmax(0,2fr) minmax(0,1.5fr) 8.5rem;" aria-hidden="true">
+                <span>#</span>
+                <span>Title</span>
+                <span>Uploaded Date</span>
+                <span class="tm-actions">Actions</span>
+            </div>
+
+            <div class="cm-list">
+                @{ int i = 1; }
+                @foreach (var pdf in Model)
+                {
+                    <article class="cm-row" style="--cols: 2.2rem minmax(0,2fr) minmax(0,1.5fr) 8.5rem;">
+                        <div class="cm-badge num">@i</div>
+                        <div class="tm-cell teacher" data-label="Title">@pdf.Title</div>
+                        <div class="tm-cell" data-label="Date">@pdf.CreatedDate.ToString("dd MMM yyyy")</div>
+                        <div class="cm-acts">
+                            <!-- View / Download Link (Chhota button) -->
+                            <a href="@pdf.FilePath" target="_blank" class="cm-act" style="display: inline-flex; align-items: center; gap: 4px;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                View
+                            </a>
+                            
+                            <!-- Delete Button (Modal trigger) -->
+                            <button type="button" class="cm-act del"
+                                    data-bs-toggle="modal" data-bs-target="#pdfDelete"
+                                    data-id="@pdf.PdfNoteId" data-title="@pdf.Title">
+                                Delete
+                            </button>
+                        </div>
+                    </article>
+                    i++;
+                }
+            </div>
+        }
+        else if (selectedCourseId > 0)
+        {
+            <div class="cm-empty"><b>No PDFs yet</b>Click "Upload PDF" to add notes.</div>
+        }
+        else
+        {
+            <div class="cm-empty"><b>Select a course</b>Choose a course from the dropdown above.</div>
+        }
+    </section>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal fade cm-modal" id="pdfModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="cm-form-top">
+                <h2>Upload PDF Note</h2>
+                <small>Select a file and give it a title.</small>
+                <button type="button" class="cm-x" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body cm-form-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data" class="d-grid gap-2">
+                    <input type="hidden" name="CourseId" value="@selectedCourseId" />
+
+                    <div>
+                        <label for="Title">PDF Title</label>
+                        <input type="text" name="Title" id="Title" class="form-control" placeholder="e.g. Maths Chapter 1 Notes" required />
+                    </div>
+
+                    <div>
+                        <label for="PdfFile">Choose PDF File</label>
+                        <input type="file" name="PdfFile" id="PdfFile" class="form-control" accept=".pdf" required />
+                    </div>
+
+                    <div class="mt-1">
+                        <button type="submit" class="cm-btn">Upload</button>
+                        <a href="#" class="cm-cancel" data-bs-dismiss="modal">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal fade" id="pdfDelete" tabindex="-1" aria-labelledby="pdfDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="pdfDeleteId" />
+                <input type="hidden" name="courseId" value="@selectedCourseId" />
+                
+                <div class="modal-body">
+                    <h5 id="pdfDeleteTitle" class="fw-bold mb-2">Delete this PDF?</h5>
+                    <p class="text-secondary"><strong id="pdfDeleteName"></strong> will be removed. This can't be undone.</p>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-light fw-semibold" data-bs-dismiss="modal">Keep</button>
+                        <button type="submit" class="btn btn-danger fw-semibold">Delete</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Toast auto-hide
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+
+        // Adjust height for the fit layout
+        function fitPage() {
+            var el = document.getElementById('pdfPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(360, window.innerHeight - top) + 'px');
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+        window.addEventListener('load', fitPage);
+
+        // Modal fill logic for Delete
+        document.getElementById('pdfDelete').addEventListener('show.bs.modal', function (e) {
+            var button = e.relatedTarget;
+            var pdfId = button.getAttribute('data-id');
+            var pdfTitle = button.getAttribute('data-title');
+
+            document.getElementById('pdfDeleteId').value = pdfId;
+            document.getElementById('pdfDeleteName').textContent = pdfTitle;
+        });
+    </script>
+}

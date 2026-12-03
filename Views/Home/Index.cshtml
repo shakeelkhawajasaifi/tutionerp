@@ -1,0 +1,123 @@
+﻿@{
+    ViewData["Title"] = "Tuition & Coaching ERP";
+}
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <h1>Run your entire tuition centre from one dashboard.</h1>
+                <p class="lead">Admissions, batches, attendance, fees, exams and parent updates. No registers, no spreadsheets, no missed dues.</p>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a class="btn btn-brand btn-lg" asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="StudentRegistration">Register as student</a>
+                    <a class="btn btn-outline-light btn-lg" asp-area="AdminPanel" asp-controller="AdminLogin" asp-action="Registration">Admin login</a>
+                </div>
+                <ul class="hero-points">
+                    <li><i class="fa-solid fa-circle-check"></i> Online fee receipts</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Daily attendance</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Instant result cards</li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="dash">
+                    <div class="dash-head"><span></span><span></span><span></span><em>Today at a glance</em></div>
+                    <div class="row g-3">
+                        <div class="col-6"><div class="dash-stat"><i class="fa-solid fa-users"></i><b>1,248</b><small>Active students</small></div></div>
+                        <div class="col-6"><div class="dash-stat"><i class="fa-solid fa-indian-rupee-sign"></i><b>&#8377;3.4L</b><small>Fees this month</small></div></div>
+                        <div class="col-6"><div class="dash-stat"><i class="fa-solid fa-calendar-check"></i><b>94%</b><small>Attendance today</small></div></div>
+                        <div class="col-6"><div class="dash-stat"><i class="fa-solid fa-layer-group"></i><b>42</b><small>Running batches</small></div></div>
+                    </div>
+                    <div class="dash-bars">
+                        <span style="height:40%"></span><span style="height:65%"></span><span style="height:50%"></span>
+                        <span style="height:80%"></span><span style="height:70%"></span><span style="height:95%"></span><span style="height:85%"></span>
+                    </div>
+                    <small class="dash-note">Sample figures shown for illustration</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div class="container">
+        <div class="row text-center gy-3">
+            <div class="col-6 col-md-3"><b>50+</b><span>Institutes</span></div>
+            <div class="col-6 col-md-3"><b>25,000+</b><span>Students managed</span></div>
+            <div class="col-6 col-md-3"><b>1,200+</b><span>Teachers</span></div>
+            <div class="col-6 col-md-3"><b>99.9%</b><span>Uptime</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Everything a tuition centre needs to run smoothly</h2>
+            <p>Each module talks to the others, so you enter data once and it shows up everywhere.</p>
+        </div>
+        <div class="row g-4">
+            @{
+                var features = new[] {
+                    ("fa-user-plus","Admissions & enquiries","Capture enquiries, convert them to admissions and keep every student's profile and documents together."),
+                    ("fa-layer-group","Batches & timetable","Create batches by class, subject and timing. Assign teachers and avoid clashes in the schedule."),
+                    ("fa-calendar-check","Attendance","Mark attendance in seconds. Parents are told the same day if a student is absent."),
+                    ("fa-indian-rupee-sign","Fee management","Set instalments, collect fees, print receipts and see pending dues at a glance."),
+                    ("fa-file-lines","Exams & results","Schedule tests, enter marks and generate report cards with rank and progress."),
+                    ("fa-chalkboard-user","Teacher & payroll","Track teacher workload and attendance, and calculate monthly salary."),
+                    ("fa-bell","SMS & WhatsApp alerts","Send fee reminders, holiday notices and test results to parents in one click."),
+                    ("fa-chart-line","Reports & analytics","Fee collection, batch strength and performance reports you can export any time.")
+                };
+            }
+            @foreach (var f in features)
+            {
+                <div class="col-sm-6 col-lg-3">
+                    <div class="feature">
+                        <div class="icon"><i class="fa-solid @f.Item1"></i></div>
+                        <h5>@f.Item2</h5>
+                        <p>@f.Item3</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="roles" class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <h2>One system, four kinds of users</h2>
+            <p>Everyone sees only what they need.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3"><div class="role"><i class="fa-solid fa-user-shield"></i><h5>Admin</h5><p>Manage students, staff, fees and reports for the whole institute.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="role"><i class="fa-solid fa-chalkboard-user"></i><h5>Teacher</h5><p>Take attendance, upload notes and enter marks for assigned batches.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="role"><i class="fa-solid fa-user-graduate"></i><h5>Student</h5><p>View timetable, fee status, study material and results.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="role"><i class="fa-solid fa-people-roof"></i><h5>Parent</h5><p>Follow attendance, dues and progress without visiting the centre.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="how" class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Get started in four steps</h2>
+        </div>
+        <div class="row g-4 steps">
+            <div class="col-md-6 col-lg-3"><div class="step"><span>1</span><h5>Register</h5><p>Students register online or the admin adds them.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="step"><span>2</span><h5>Assign a batch</h5><p>Place students in batches and set their fee plan.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="step"><span>3</span><h5>Teach and track</h5><p>Mark attendance and record test marks daily.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="step"><span>4</span><h5>Collect and report</h5><p>Receive fees, send updates and review reports.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container text-center">
+        <h2>Ready to move your tuition centre online?</h2>
+        <p>Create your student account or sign in to the admin panel.</p>
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a class="btn btn-brand btn-lg" asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="StudentRegistration">Register now</a>
+            <a class="btn btn-outline-light btn-lg" asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="Studentlogin">Student login</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,371 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Super Admin Panel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+            :root {
+                --graphite: #1A1D24;
+                --graphite-soft: #262A33;
+                --page-bg: #F4F5F7;
+                --teal: #2AA9A0;
+                --steel: #5B6472;
+                --card: #FFFFFF;
+                --line: #E3E5EA;
+                --danger: #D1495B;
+                --sidebar-w: 250px;
+                --header-h: 70px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html, body {
+                margin: 0;
+                height: 100%;
+                background: var(--page-bg);
+                color: #232730;
+                font-family: 'Inter', sans-serif;
+            }
+
+            h1, h2, h3, .brand {
+                font-family: 'Space Grotesk', sans-serif;
+            }
+
+            a {
+                color: var(--graphite);
+                text-decoration: none;
+            }
+
+            code, .mono {
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+            /* ---------- Shell grid ---------- */
+            .shell {
+                display: grid;
+                grid-template-columns: var(--sidebar-w) 1fr;
+                grid-template-rows: var(--header-h) 1fr auto;
+                grid-template-areas:
+                    "sidebar header"
+                    "sidebar main"
+                    "sidebar footer";
+                min-height: 100vh;
+                transition: all 0.3s ease;
+            }
+
+            /* ---------- Sidebar ---------- */
+            .sidebar {
+                grid-area: sidebar;
+                background: var(--graphite);
+                display: flex;
+                flex-direction: column;
+                z-index: 1000;
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar-brand {
+                color: #fff;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 20px 24px;
+                font-size: 19px;
+                font-weight: 600;
+                border-bottom: 1px solid rgba(255,255,255,0.07);
+                height: var(--header-h);
+            }
+
+                .sidebar-brand .mark {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 8px;
+                    background: var(--teal);
+                    color: #fff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 700;
+                    font-size: 14px;
+                }
+
+            .sidebar-label {
+                font-family: 'JetBrains Mono', monospace;
+                text-transform: uppercase;
+                color: #6E7482;
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.1em;
+                padding: 24px 24px 10px;
+            }
+
+            .sidebar-nav {
+                list-style: none;
+                margin: 0;
+                padding: 0 12px;
+                flex: 1;
+            }
+
+                .sidebar-nav li {
+                    margin-bottom: 4px;
+                }
+
+                .sidebar-nav a {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    color: #A6ACB8;
+                    font-size: 14.5px;
+                    font-weight: 500;
+                    padding: 12px 16px;
+                    border-radius: 8px;
+                    transition: all 0.2s ease;
+                }
+
+                    .sidebar-nav a:hover {
+                        background: rgba(255,255,255,0.05);
+                        color: #fff;
+                    }
+
+                    .sidebar-nav a.active {
+                        background: rgba(42,169,160,0.15);
+                        color: #fff;
+                    }
+
+                .sidebar-nav .dot {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: #6E7482;
+                    flex-shrink: 0;
+                }
+
+                .sidebar-nav a.active .dot {
+                    background: var(--teal);
+                    box-shadow: 0 0 0 3px rgba(42,169,160,0.25);
+                }
+
+            /* ---------- Header ---------- */
+            .topheader {
+                grid-area: header;
+                background: var(--card);
+                border-bottom: 1px solid var(--line);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 28px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+                z-index: 10;
+            }
+
+                .topheader .page-title {
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: var(--graphite);
+                }
+
+            .user-chip {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 14px;
+                color: var(--graphite);
+                font-weight: 500;
+            }
+
+                .user-chip .avatar {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 8px;
+                    background: var(--page-bg);
+                    color: var(--teal);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-family: 'Space Grotesk', sans-serif;
+                    font-weight: 700;
+                    font-size: 15px;
+                    border: 1px solid var(--line);
+                }
+
+            .badge-role {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                background: rgba(42,169,160,0.12);
+                color: #1E7A73;
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-weight: 600;
+            }
+
+            .logout-btn {
+                color: var(--danger);
+                font-size: 13px;
+                font-weight: 600;
+                margin-left: 10px;
+            }
+
+                .logout-btn:hover {
+                    text-decoration: underline;
+                }
+
+            .mobile-toggle {
+                display: none;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: var(--graphite);
+                cursor: pointer;
+                padding: 0;
+                margin-right: 15px;
+            }
+
+            /* ---------- Main content ---------- */
+            .main-content {
+                grid-area: main;
+                padding: 32px;
+            }
+
+            /* ---------- Footer ---------- */
+            .site-footer {
+                grid-area: footer;
+                background: transparent;
+                padding: 20px 32px;
+                text-align: center;
+                font-size: 13.5px;
+                color: var(--steel);
+            }
+
+            /* ---------- Mobile Responsiveness ---------- */
+            @@media (max-width: 860px) {
+                .shell {
+                    grid-template-columns: 1fr;
+                    grid-template-areas: "header" "main" "footer";
+                }
+
+                .sidebar {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    bottom: 0;
+                    transform: translateX(-100%);
+                    width: var(--sidebar-w);
+                }
+
+                    .sidebar.open {
+                        transform: translateX(0);
+                        box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+                    }
+
+                .mobile-toggle {
+                    display: block;
+                }
+
+                .topheader {
+                    padding: 0 20px;
+                }
+
+                .main-content {
+                    padding: 20px;
+                }
+            }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    @{
+        string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+        string superAdminEmail = Context.Session.GetString("SuperBackEmail");
+    }
+
+    <div class="shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <a class="sidebar-brand" asp-area="Superbackoffice" asp-controller="SuperBackofficelogin" asp-action="Login">
+                <span class="mark">SB</span> Super Admin
+            </a>
+
+            <div class="sidebar-label">Authentication</div>
+            <ul class="sidebar-nav">
+                <li>
+                    <a asp-area="Superbackoffice" asp-controller="SuperBackofficelogin" asp-action="Register" class="@(currentAction == "Register" ? "active" : "")">
+                        <span class="dot"></span> Register Admin
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="Superbackoffice" asp-controller="SuperBackofficelogin" asp-action="Login" class="@(currentAction == "Login" ? "active" : "")">
+                        <span class="dot"></span> Login
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-label">Management</div>
+            <ul class="sidebar-nav">
+                <li>
+                    <a asp-area="Superbackoffice" asp-controller="Dashboard" asp-action="Dashboard" class="@(currentAction == "Dashboard" ? "active" : "")">
+                        <span class="dot"></span> Dashboard
+                    </a>
+                </li>
+                <li><a asp-area="" asp-controller="Home" asp-action="Index"><span class="dot"></span> Site Home</a></li>
+            </ul>
+        </aside>
+
+        <!-- Header -->
+        <header class="topheader">
+            <div class="d-flex align-items-center">
+                <button class="mobile-toggle" id="menuToggle">☰</button>
+                <span class="page-title">@ViewData["Title"]</span>
+            </div>
+
+            <div class="user-chip">
+                @if (!string.IsNullOrEmpty(superAdminEmail))
+                {
+                    <span class="badge-role">Super Admin</span>
+                    <span class="avatar">@superAdminEmail.Substring(0, 1).ToUpper()</span>
+                    <span class="d-none d-md-inline">@superAdminEmail</span>
+                    <a asp-area="Superbackoffice" asp-controller="SuperBackofficelogin" asp-action="Logout" class="logout-btn">Logout</a>
+                }
+                else
+                {
+                    <span class="badge-role" style="background: #E3E5EA; color: #5B6472;">Guest</span>
+                }
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            @RenderBody()
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            &copy; @DateTime.Now.Year &middot; ErpsoftwareTution Superbackoffice
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Mobile Sidebar Toggle Script -->
+    <script>
+            document.getElementById('menuToggle').addEventListener('click', function () {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

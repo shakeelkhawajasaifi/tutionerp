@@ -1,0 +1,456 @@
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\appsettings.Development.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\appsettings.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.staticwebassets.runtime.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.staticwebassets.endpoints.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.exe
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.deps.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.runtimeconfig.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.pdb
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Azure.Core.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Azure.Identity.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\BCrypt.Net-Core.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Humanizer.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.Google.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Build.Framework.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Data.SqlClient.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Identity.Client.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Identity.Client.Extensions.Msal.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.SqlServer.Server.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Mono.TextTemplating.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Newtonsoft.Json.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.ClientModel.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.CodeDom.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.AttributedModel.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.Convention.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.Hosting.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.Runtime.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.TypedParts.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Memory.Data.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Security.Cryptography.ProtectedData.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.csproj.AssemblyReference.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rpswa.dswa.cache.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.GeneratedMSBuildEditorConfig.editorconfig
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.AssemblyInfoInputs.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.AssemblyInfo.cs
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.csproj.CoreCompileInputs.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.MvcApplicationPartsAssemblyInfo.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.RazorAssemblyInfo.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.RazorAssemblyInfo.cs
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rjimswa.dswa.cache.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\scopedcss\bundle\ErpsoftwareTution.styles.css
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\scopedcss\projectbundle\ErpsoftwareTution.bundle.scp.css
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\pwzhao3xee-{0}-ai3ohkdzwg-ai3ohkdzwg.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\dw945t5p1a-{0}-y4ujmeelmm-y4ujmeelmm.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\hvgi7tooay-{0}-61n19gt1b8-61n19gt1b8.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\fvg91ra7h8-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\jaxqogwa35-{0}-bqjiyaj88i-bqjiyaj88i.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\jsmimrkdof-{0}-c2jlpeoesf-c2jlpeoesf.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\3017wk7pzj-{0}-erw9l3u2r3-erw9l3u2r3.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\kgskd4v1jm-{0}-aexeepp0ev-aexeepp0ev.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ob5vy1r0e7-{0}-d7shbmvgxk-d7shbmvgxk.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\hkruvucpn6-{0}-ausgxo2sd3-ausgxo2sd3.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\bnxyv3jvwa-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\7s3rjr03ln-{0}-cosvhxvwiu-cosvhxvwiu.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\zrxi3net25-{0}-ub07r2b239-ub07r2b239.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\asngiv4hrr-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\rqs195dwc8-{0}-b7pk76d08c-b7pk76d08c.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\912e6swxf8-{0}-fsbi9cje9m-fsbi9cje9m.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\brtbqnyji8-{0}-rzd6atqjts-rzd6atqjts.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\09cg2cvvyg-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5axan2igjb-{0}-dxx9fxp4il-dxx9fxp4il.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\c0yua5l314-{0}-jd9uben2k1-jd9uben2k1.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\iblmg1mysd-{0}-khv3u5hwcm-khv3u5hwcm.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\wt923ttl5i-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\do2azv3wwj-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\rii0zajvx3-{0}-c2oey78nd0-c2oey78nd0.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9x6ypo441m-{0}-tdbxkamptv-tdbxkamptv.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\6prwnlyc2a-{0}-j5mq2jizvt-j5mq2jizvt.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\4t7ixuq9zc-{0}-06098lyss8-06098lyss8.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\gfd9r7par4-{0}-nvvlpmu67g-nvvlpmu67g.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5zssz6wqri-{0}-s35ty4nyc5-s35ty4nyc5.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\279pdk7pje-{0}-pj5nd1wqec-pj5nd1wqec.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\e92phuxrqu-{0}-46ein0sx1k-46ein0sx1k.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ctm2wkjwc8-{0}-v0zj4ognzu-v0zj4ognzu.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5p0fm4mi2z-{0}-37tfw0ft22-37tfw0ft22.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\fqaga6pxct-{0}-hrwsygsryq-hrwsygsryq.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\lyirxtviiq-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\8kypg4xrdk-{0}-ft3s53vfgj-ft3s53vfgj.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ywzevy0qrt-{0}-6cfz1n2cew-6cfz1n2cew.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9lvb4utz89-{0}-6pdc2jztkx-6pdc2jztkx.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\8yvmf6y4q9-{0}-493y06b0oq-493y06b0oq.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\hcig2v47ea-{0}-iovd86k7lj-iovd86k7lj.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\lfsvtu1txs-{0}-vr1egmr9el-vr1egmr9el.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5zwsvapt98-{0}-kbrnm935zg-kbrnm935zg.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\usyrmyryni-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9del3fr6h5-{0}-y7v9cxd14o-y7v9cxd14o.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\rdt8pywsm2-{0}-notf2xhcfb-notf2xhcfb.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\of2c9wv4lq-{0}-h1s4sie4z3-h1s4sie4z3.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\owyk3i0com-{0}-63fj8s7r0e-63fj8s7r0e.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\4g5tj60btl-{0}-0j3bgjxly4-0j3bgjxly4.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ufn35wzc5u-{0}-47otxtyo56-47otxtyo56.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9usv1403g0-{0}-4v8eqarkd7-4v8eqarkd7.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\r4eabdv6h5-{0}-356vix0kms-356vix0kms.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\roex9gcdwd-{0}-83jwlth58m-83jwlth58m.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\t7bqq66it8-{0}-mrlpezrjn3-mrlpezrjn3.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\re8vt3xtfe-{0}-lzl9nlhx6b-lzl9nlhx6b.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\teczqe9a63-{0}-ag7o75518u-ag7o75518u.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\sn2pihq48z-{0}-x0q3zqp4vz-x0q3zqp4vz.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\dq3z1i19ya-{0}-0i3buxo5is-0i3buxo5is.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\43cv3a8mbs-{0}-o1o13a6vjx-o1o13a6vjx.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\urhvusktvi-{0}-ttgo8qnofa-ttgo8qnofa.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\zhzi1khgfu-{0}-2z0ns9nrw6-2z0ns9nrw6.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\vouuyb37nk-{0}-muycvpuwrr-muycvpuwrr.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\avx1pitmnk-{0}-87fc7y1x7t-87fc7y1x7t.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\l0qyl4hq34-{0}-mlv21k5csn-mlv21k5csn.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\q8hklqzjne-{0}-czu3x0hsyq-czu3x0hsyq.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ajqz8wu24f-{0}-czu3x0hsyq-czu3x0hsyq.gz
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.build.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.build.json.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.development.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\swae.build.ex.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\Erpsoftw.579E2464.Up2Date
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\refint\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.pdb
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.genruntimeconfig.cache
+E:\shakeelsaifisahab\backupforall time\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ref\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.csproj.AssemblyReference.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rpswa.dswa.cache.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.GeneratedMSBuildEditorConfig.editorconfig
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.AssemblyInfoInputs.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.AssemblyInfo.cs
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.csproj.CoreCompileInputs.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.MvcApplicationPartsAssemblyInfo.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.RazorAssemblyInfo.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.RazorAssemblyInfo.cs
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\refint\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.pdb
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\appsettings.Development.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\appsettings.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.staticwebassets.endpoints.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.staticwebassets.runtime.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.exe
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.deps.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.runtimeconfig.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ErpsoftwareTution.pdb
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Azure.Core.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Azure.Identity.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\BCrypt.Net-Core.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Humanizer.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.Google.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Build.Framework.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Data.SqlClient.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Identity.Client.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.Identity.Client.Extensions.Msal.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.SqlServer.Server.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Mono.TextTemplating.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\Newtonsoft.Json.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.ClientModel.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.CodeDom.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.AttributedModel.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.Convention.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.Hosting.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.Runtime.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Composition.TypedParts.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Memory.Data.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\System.Security.Cryptography.ProtectedData.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\cs\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\de\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\es\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\fr\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\it\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ja\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ko\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pl\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\ru\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\tr\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rjimswa.dswa.cache.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\scopedcss\bundle\ErpsoftwareTution.styles.css
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\scopedcss\projectbundle\ErpsoftwareTution.bundle.scp.css
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\dw945t5p1a-{0}-y4ujmeelmm-y4ujmeelmm.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\hvgi7tooay-{0}-61n19gt1b8-61n19gt1b8.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\fvg91ra7h8-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\jaxqogwa35-{0}-bqjiyaj88i-bqjiyaj88i.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\jsmimrkdof-{0}-c2jlpeoesf-c2jlpeoesf.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\3017wk7pzj-{0}-erw9l3u2r3-erw9l3u2r3.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\kgskd4v1jm-{0}-aexeepp0ev-aexeepp0ev.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ob5vy1r0e7-{0}-d7shbmvgxk-d7shbmvgxk.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\hkruvucpn6-{0}-ausgxo2sd3-ausgxo2sd3.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\bnxyv3jvwa-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\7s3rjr03ln-{0}-cosvhxvwiu-cosvhxvwiu.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\zrxi3net25-{0}-ub07r2b239-ub07r2b239.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\asngiv4hrr-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\rqs195dwc8-{0}-b7pk76d08c-b7pk76d08c.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\912e6swxf8-{0}-fsbi9cje9m-fsbi9cje9m.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\brtbqnyji8-{0}-rzd6atqjts-rzd6atqjts.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\09cg2cvvyg-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5axan2igjb-{0}-dxx9fxp4il-dxx9fxp4il.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\c0yua5l314-{0}-jd9uben2k1-jd9uben2k1.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\iblmg1mysd-{0}-khv3u5hwcm-khv3u5hwcm.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\wt923ttl5i-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\do2azv3wwj-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\rii0zajvx3-{0}-c2oey78nd0-c2oey78nd0.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9x6ypo441m-{0}-tdbxkamptv-tdbxkamptv.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\6prwnlyc2a-{0}-j5mq2jizvt-j5mq2jizvt.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\4t7ixuq9zc-{0}-06098lyss8-06098lyss8.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\gfd9r7par4-{0}-nvvlpmu67g-nvvlpmu67g.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5zssz6wqri-{0}-s35ty4nyc5-s35ty4nyc5.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\279pdk7pje-{0}-pj5nd1wqec-pj5nd1wqec.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\e92phuxrqu-{0}-46ein0sx1k-46ein0sx1k.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ctm2wkjwc8-{0}-v0zj4ognzu-v0zj4ognzu.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5p0fm4mi2z-{0}-37tfw0ft22-37tfw0ft22.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\fqaga6pxct-{0}-hrwsygsryq-hrwsygsryq.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\lyirxtviiq-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\8kypg4xrdk-{0}-ft3s53vfgj-ft3s53vfgj.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ywzevy0qrt-{0}-6cfz1n2cew-6cfz1n2cew.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9lvb4utz89-{0}-6pdc2jztkx-6pdc2jztkx.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\8yvmf6y4q9-{0}-493y06b0oq-493y06b0oq.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\hcig2v47ea-{0}-iovd86k7lj-iovd86k7lj.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\lfsvtu1txs-{0}-vr1egmr9el-vr1egmr9el.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\5zwsvapt98-{0}-kbrnm935zg-kbrnm935zg.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\usyrmyryni-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9del3fr6h5-{0}-y7v9cxd14o-y7v9cxd14o.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\rdt8pywsm2-{0}-notf2xhcfb-notf2xhcfb.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\of2c9wv4lq-{0}-h1s4sie4z3-h1s4sie4z3.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\owyk3i0com-{0}-63fj8s7r0e-63fj8s7r0e.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\4g5tj60btl-{0}-0j3bgjxly4-0j3bgjxly4.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ufn35wzc5u-{0}-47otxtyo56-47otxtyo56.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\9usv1403g0-{0}-4v8eqarkd7-4v8eqarkd7.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\r4eabdv6h5-{0}-356vix0kms-356vix0kms.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\roex9gcdwd-{0}-83jwlth58m-83jwlth58m.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\t7bqq66it8-{0}-mrlpezrjn3-mrlpezrjn3.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\re8vt3xtfe-{0}-lzl9nlhx6b-lzl9nlhx6b.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\teczqe9a63-{0}-ag7o75518u-ag7o75518u.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\sn2pihq48z-{0}-x0q3zqp4vz-x0q3zqp4vz.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\dq3z1i19ya-{0}-0i3buxo5is-0i3buxo5is.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\43cv3a8mbs-{0}-o1o13a6vjx-o1o13a6vjx.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\urhvusktvi-{0}-ttgo8qnofa-ttgo8qnofa.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\zhzi1khgfu-{0}-2z0ns9nrw6-2z0ns9nrw6.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\vouuyb37nk-{0}-muycvpuwrr-muycvpuwrr.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\avx1pitmnk-{0}-87fc7y1x7t-87fc7y1x7t.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\l0qyl4hq34-{0}-mlv21k5csn-mlv21k5csn.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\q8hklqzjne-{0}-czu3x0hsyq-czu3x0hsyq.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\ajqz8wu24f-{0}-czu3x0hsyq-czu3x0hsyq.gz
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.build.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.build.json.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.development.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\swae.build.ex.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\Erpsoftw.579E2464.Up2Date
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ErpsoftwareTution.genruntimeconfig.cache
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\ref\ErpsoftwareTution.dll
+E:\shakeelsaifisahab\backupforalltime\erptution\ErpsoftwareTution\ErpsoftwareTution\obj\Debug\net10.0\compressed\pwzhao3xee-{0}-ywfywo5f9w-ywfywo5f9w.gz

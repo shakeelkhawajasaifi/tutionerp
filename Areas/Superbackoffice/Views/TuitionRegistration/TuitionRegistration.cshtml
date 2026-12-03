@@ -1,0 +1,336 @@
+﻿@model ErpsoftwareTution.Areas.Superbackoffice.Models.AdminTuitionRegistrartion
+
+@{
+    ViewData["Title"] = "Register New Tuition & Admin";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+            :root {
+                --bg-body: #f4f4f5;
+                --card-bg: #ffffff;
+                --ink: #111827;
+                --ink-2: #374151;
+                --muted: #6b7280;
+                --line: #e5e7eb;
+                --accent: #5b5bd6;
+                --teal: #0f8b8d;
+                --teal-light: #e6f4f4;
+            }
+
+            body {
+                background-color: var(--bg-body);
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+                color: var(--ink);
+                padding: 2rem 1rem;
+            }
+
+            .reg-container {
+                max-width: 1000px;
+                margin: 0 auto;
+            }
+
+            .reg-card {
+                background: var(--card-bg);
+                border: 1px solid var(--line);
+                border-radius: 1rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+                overflow: hidden;
+            }
+
+            .reg-header {
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid var(--line);
+                background: #ffffff;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+                .reg-header h3 {
+                    font-weight: 700;
+                    margin: 0 0 0.25rem 0;
+                    font-size: 1.35rem;
+                }
+
+                .reg-header p {
+                    margin: 0;
+                    color: var(--muted);
+                    font-size: 0.9rem;
+                }
+
+            .reg-body {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.05rem;
+                font-weight: 600;
+                color: var(--ink);
+                margin-bottom: 1.25rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid var(--line);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .admin-section {
+                background: var(--teal-light);
+                padding: 1.5rem;
+                border-radius: 0.75rem;
+                border: 1px solid rgba(15, 139, 141, 0.2);
+                margin-top: 2rem;
+            }
+
+                .admin-section .section-title {
+                    color: var(--teal);
+                    border-bottom-color: rgba(15, 139, 141, 0.2);
+                }
+
+            .form-label {
+                font-weight: 500;
+                font-size: 0.85rem;
+                color: var(--ink-2);
+                margin-bottom: 0.4rem;
+            }
+
+            .form-control, .form-select {
+                font-size: 0.95rem;
+                padding: 0.6rem 0.85rem;
+                border-radius: 0.5rem;
+                border: 1px solid var(--line);
+                background-color: #fafafa;
+                transition: all 0.2s;
+            }
+
+                .form-control:focus, .form-select:focus {
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.15);
+                    background-color: #ffffff;
+                }
+
+            .btn-save {
+                background: var(--teal);
+                color: white;
+                font-weight: 600;
+                padding: 0.6rem 1.5rem;
+                border-radius: 0.5rem;
+                border: none;
+                transition: opacity 0.2s;
+            }
+
+                .btn-save:hover {
+                    opacity: 0.9;
+                    color: white;
+                }
+
+            .btn-back {
+                font-size: 0.85rem;
+                font-weight: 500;
+                border: 1px solid var(--line);
+                border-radius: 0.5rem;
+                color: var(--ink-2);
+                background: #ffffff;
+            }
+
+                .btn-back:hover {
+                    background: var(--bg-body);
+                }
+
+            .validation-summary-errors ul {
+                margin-bottom: 0;
+                padding-left: 1.2rem;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="reg-container">
+
+        <!-- Header & Back Button -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h4 class="fw-bold mb-0" style="color: var(--ink);"><i class="fa-solid fa-school me-2" style="color: var(--accent);"></i>Tuition Onboarding</h4>
+            </div>
+            <a asp-action="Index" class="btn btn-back px-3 py-2">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to List
+            </a>
+        </div>
+
+        <div class="reg-card">
+            <div class="reg-header">
+                <div>
+                    <h3>Register New Tuition & Admin</h3>
+                    <p>Create a new tuition center along with its primary admin account.</p>
+                </div>
+            </div>
+
+            <div class="reg-body">
+                <form asp-action="TuitionRegistration" method="post" enctype="multipart/form-data">
+
+                    <!-- Validation Summary -->
+                    <div asp-validation-summary="All" class="alert alert-danger mb-4" style="border-radius: 0.5rem; font-size: 0.9rem;"></div>
+
+                    <!-- SECTION 1: Tuition Basic Details -->
+                    <h5 class="section-title"><i class="fa-solid fa-building"></i> 1. Tuition Basic Details</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Tuition.TuitionName" class="form-label">Tuition Name *</label>
+                            <input asp-for="Tuition.TuitionName" class="form-control" placeholder="e.g. Apex Learning Hub" />
+                            <span asp-validation-for="Tuition.TuitionName" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Tuition.OwnerName" class="form-label">Owner / Director Name *</label>
+                            <input asp-for="Tuition.OwnerName" class="form-control" placeholder="e.g. Rahul Sharma" />
+                            <span asp-validation-for="Tuition.OwnerName" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Tuition.RegistrationNumber" class="form-label">Registration Number (Optional)</label>
+                            <input asp-for="Tuition.RegistrationNumber" class="form-control" placeholder="Reg. No / GSTIN" />
+                            <span asp-validation-for="Tuition.RegistrationNumber" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-6 d-flex align-items-center">
+                            <div class="form-check form-switch mt-3">
+                                <input class="form-check-input" type="checkbox" asp-for="Tuition.IsActive" id="IsActiveSwitch" style="transform: scale(1.2); cursor: pointer;" checked>
+                                <label class="form-check-label ms-2 fw-semibold" for="IsActiveSwitch" style="font-size: 0.9rem; color: var(--ink); cursor: pointer;">
+                                    Active Status
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: Tuition Contact & Media -->
+                    <h5 class="section-title"><i class="fa-solid fa-address-book"></i> 2. Contact & Media</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Tuition.Email" class="form-label">Tuition Email</label>
+                            <input asp-for="Tuition.Email" class="form-control" placeholder="contact@tuition.com" />
+                            <span asp-validation-for="Tuition.Email" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Tuition.ContactNumber" class="form-label">Contact Number *</label>
+                            <input asp-for="Tuition.ContactNumber" class="form-control" placeholder="+91 XXXXX XXXXX" />
+                            <span asp-validation-for="Tuition.ContactNumber" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Tuition.Website" class="form-label">Website URL (Optional)</label>
+                            <input asp-for="Tuition.Website" class="form-control" placeholder="https://www.tuition.com" />
+                            <span asp-validation-for="Tuition.Website" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Upload Logo</label>
+                            <input type="file" name="logoFile" class="form-control" accept="image/*" />
+                            <input type="hidden" asp-for="Tuition.Logo" />
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: Tuition Location -->
+                    <h5 class="section-title"><i class="fa-solid fa-location-dot"></i> 3. Location</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label asp-for="Tuition.Address" class="form-label">Complete Address *</label>
+                            <textarea asp-for="Tuition.Address" class="form-control" rows="2" placeholder="Street, Building Name, Area..."></textarea>
+                            <span asp-validation-for="Tuition.Address" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Tuition.Country" class="form-label">Country</label>
+                            <select asp-for="Tuition.Country" class="form-select">
+                                <option value="0">Select Country</option>
+                                <option value="1">India</option>
+                            </select>
+                            <span asp-validation-for="Tuition.Country" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Tuition.State" class="form-label">State</label>
+                            <select asp-for="Tuition.State" class="form-select">
+                                <option value="0">Select State</option>
+                                <option value="1">Delhi</option>
+                                <option value="2">Maharashtra</option>
+                            </select>
+                            <span asp-validation-for="Tuition.State" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Tuition.City" class="form-label">City</label>
+                            <select asp-for="Tuition.City" class="form-select">
+                                <option value="0">Select City</option>
+                                <option value="1">New Delhi</option>
+                                <option value="2">Mumbai</option>
+                            </select>
+                            <span asp-validation-for="Tuition.City" class="text-danger" style="font-size: 0.8rem;"></span>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: Admin Account -->
+                    <div class="admin-section">
+                        <h5 class="section-title"><i class="fa-solid fa-user-shield"></i> 4. Primary Admin Account</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Admin.FullName" class="form-label">Admin Full Name *</label>
+                                <input asp-for="Admin.FullName" class="form-control" placeholder="Enter admin name" />
+                                <span asp-validation-for="Admin.FullName" class="text-danger" style="font-size: 0.8rem;"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Admin.Email" class="form-label">Admin Login Email *</label>
+                                <input asp-for="Admin.Email" class="form-control" placeholder="admin@example.com" />
+                                <span asp-validation-for="Admin.Email" class="text-danger" style="font-size: 0.8rem;"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Admin.Username" class="form-label">Username *</label>
+                                <input asp-for="Admin.Username" class="form-control" placeholder="Choose a username" />
+                                <span asp-validation-for="Admin.Username" class="text-danger" style="font-size: 0.8rem;"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Admin.Password" class="form-label">Password *</label>
+                                <input asp-for="Admin.Password" type="password" class="form-control" placeholder="••••••••" />
+                                <span asp-validation-for="Admin.Password" class="text-danger" style="font-size: 0.8rem;"></span>
+                            </div>
+
+                            <!-- Hidden inputs -->
+                            <input type="hidden" asp-for="Admin.AdminId" value="0" />
+                            <input type="hidden" asp-for="Admin.TuitionId" value="0" />
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="d-flex justify-content-end gap-3 mt-5 pt-3 border-top" style="border-color: var(--line) !important;">
+                        <button type="reset" class="btn btn-light px-4 fw-semibold" style="font-size: 0.95rem; border: 1px solid var(--line);">Reset</button>
+                        <button type="submit" class="btn-save">
+                            <i class="fa-solid fa-check me-1"></i> Save Tuition & Admin
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>
+</html>

@@ -1,0 +1,324 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Models.Subjectterachermapping
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using ErpsoftwareTution.Areas.AdminPanel.Controllers
+@{
+    ViewData["Title"] = "Subject & Teacher Mapping";
+    var list = (ViewBag.MappingList as IEnumerable<MappingRow>) ?? new List<MappingRow>();
+    var classes = (ViewBag.Classes as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+    var subjects = (ViewBag.Subjects as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+    var teachers = (ViewBag.Teachers as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+
+    int total = list.Count();
+    bool hasErrors = !ViewData.ModelState.IsValid;
+    var prevClassId = ViewBag.SelectedClassId?.ToString() ?? "";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<div class="cm cm-fit" id="tmPage">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cm-toast" id="cmToast" role="status">
+            <span>@TempData["Success"]</span>
+            <button type="button" aria-label="Close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger py-2">@TempData["Error"]</div>
+    }
+
+    <header class="cm-head">
+        <div>
+            <h1>Subject & Teacher Mapping</h1>
+            <p>Assign which teacher teaches which subject in a specific batch.</p>
+        </div>
+        <div class="tm-side">
+            <div class="cm-count"><b class="num">@total</b> @(total == 1 ? "mapping" : "mappings")</div>
+            <button type="button" class="tm-add" id="tmAdd">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Assign Teacher
+            </button>
+        </div>
+    </header>
+
+    <!-- LIST -->
+    <section aria-label="Existing mappings">
+        <div class="cm-tools">
+            <div class="cm-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input id="tmSearch" type="search" class="form-control" placeholder="Search by class, batch, subject or teacher" aria-label="Search mappings" />
+            </div>
+        </div>
+
+        @if (total > 0)
+        {
+            <!-- HEADINGS -->
+            <div class="tm-head tm-cols" aria-hidden="true">
+                <span></span>
+                <span>Class</span>
+                <span>Batch</span>
+                <span>Subject</span>
+                <span>Teacher</span>
+                <span class="tm-actions">Actions</span>
+            </div>
+        }
+
+        <div class="cm-list" id="tmList">
+            @if (total > 0)
+            {
+                int i = 0;
+                foreach (var m in list)
+                {
+                    var initial = string.IsNullOrEmpty(m.SubjectName) ? "?" : m.SubjectName.Substring(0, 1).ToUpper();
+                    <article class="cm-row" id="row-@m.MappingId" style="--i:@(i++)"
+                             data-search="@(((m.ClassName ?? "") + " " + m.BatchName + " " + m.SubjectName + " " + m.TeacherName).ToLower())">
+                        <div class="cm-badge num" title="Subject">@initial</div>
+                        <div class="tm-cell" data-label="Class">@(string.IsNullOrEmpty(m.ClassName) ? "-" : m.ClassName)</div>
+                        <div class="tm-cell" data-label="Batch">@m.BatchName</div>
+                        <div class="tm-cell" data-label="Subject">@m.SubjectName</div>
+                        <div class="tm-cell teacher" data-label="Teacher">@m.TeacherName</div>
+                        <div class="cm-acts">
+                            <button type="button" class="cm-act js-edit" data-id="@m.MappingId">Edit</button>
+                            <button type="button" class="cm-act del"
+                                    data-bs-toggle="modal" data-bs-target="#tmDelete"
+                                    data-id="@m.MappingId" data-name="@m.SubjectName (Teacher: @m.TeacherName)">
+                                Delete
+                            </button>
+                        </div>
+                    </article>
+                }
+            }
+            else
+            {
+                <div class="cm-empty"><b>No mapping yet</b>Use "Assign Teacher" to create the first mapping.</div>
+            }
+        </div>
+        <div class="cm-empty" id="tmNoMatch" hidden><b>No match</b>Try a different search term.</div>
+    </section>
+</div>
+
+<!-- ADD / EDIT POPUP -->
+<div class="modal fade cm-modal" id="tmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="cm-form-top">
+                <h2 id="tmModalTitle">Assign a teacher</h2>
+                <small id="tmModalSub">Map a subject to a teacher in a batch.</small>
+                <button type="button" class="cm-x" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body cm-form-body">
+                @if (hasErrors)
+                {
+                    <div class="text-danger fw-semibold small mb-2">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@e.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form id="tmForm" asp-area="AdminPanel" asp-controller="SubjectTeacherMapping" asp-action="CreateMapping" method="post" class="d-grid gap-2">
+                    <input type="hidden" name="MappingId" id="MappingId" value="@Model.MappingId" />
+
+                    <div>
+                        <label for="ClassId">Class</label>
+                        <select name="TempClassId" id="ClassId" class="form-select" required>
+                            <option value="">Select Class</option>
+                            @foreach (var c in classes)
+                            {
+                                <option value="@c.Value" selected="@(prevClassId == c.Value)">@c.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="Batchid">Batch</label>
+                        <select name="Batchid" id="Batchid" class="form-select" required>
+                            <option value="">Select Class First</option>
+                        </select>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label for="subjectId">Subject</label>
+                            <select name="subjectId" id="subjectId" class="form-select" required>
+                                <option value="">Select Subject</option>
+                                @foreach (var s in subjects)
+                                {
+                                    <option value="@s.Value" selected="@(Model.subjectId?.ToString() == s.Value)">@s.Text</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label for="TeacherId">Teacher</label>
+                            <select name="TeacherId" id="TeacherId" class="form-select" required>
+                                <option value="">Select Teacher</option>
+                                @foreach (var t in teachers)
+                                {
+                                    <option value="@t.Value" selected="@(Model.TeacherId?.ToString() == t.Value)">@t.Text</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-1">
+                        <button type="submit" id="tmSubmit" class="cm-btn">Save mapping</button>
+                        <a href="#" class="cm-cancel" data-bs-dismiss="modal">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete confirmation -->
+<div class="modal fade" id="tmDelete" tabindex="-1" aria-labelledby="tmDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <form asp-area="AdminPanel" asp-controller="SubjectTeacherMapping" asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="tmDeleteId" />
+                <div class="modal-body">
+                    <h5 id="tmDeleteTitle" class="fw-bold mb-2">Delete this mapping?</h5>
+                    <p class="text-secondary"><strong id="tmDeleteName"></strong> will be unassigned. This can't be undone.</p>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-light fw-semibold" data-bs-dismiss="modal">Keep</button>
+                        <button type="submit" class="btn btn-danger fw-semibold">Delete</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var createUrl     = '@Url.Action("CreateMapping", "SubjectTeacherMapping", new { area = "AdminPanel" })';
+        var updateUrl     = '@Url.Action("UpdateMapping", "SubjectTeacherMapping", new { area = "AdminPanel" })';
+        var getUrl        = '@Url.Action("GetMapping", "SubjectTeacherMapping", new { area = "AdminPanel" })';
+        var getBatchesUrl = '@Url.Action("GetBatches", "SubjectTeacherMapping", new { area = "AdminPanel" })';
+
+        var form        = document.getElementById('tmForm');
+        var modalEl     = document.getElementById('tmModal');
+        var modal       = new bootstrap.Modal(modalEl);
+        var classSelect = document.getElementById('ClassId');
+        var batchSelect = document.getElementById('Batchid');
+
+        // Page ki height screen jitni, sirf list scroll hogi
+        function fitPage() {
+            var el = document.getElementById('tmPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(360, window.innerHeight - top) + 'px');
+            el.style.maxHeight = 'none';
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+        window.addEventListener('load', fitPage);
+
+        function setMode(isEdit) {
+            form.action = isEdit ? updateUrl : createUrl;
+            modalEl.classList.toggle('is-edit', isEdit);
+            document.getElementById('tmModalTitle').textContent = isEdit ? 'Edit mapping' : 'Assign a teacher';
+            document.getElementById('tmModalSub').textContent = isEdit ? 'Change the details and save.' : 'Map a subject to a teacher in a batch.';
+            document.getElementById('tmSubmit').textContent = isEdit ? 'Update mapping' : 'Save mapping';
+            document.querySelectorAll('.cm-row').forEach(function (r) { r.classList.remove('is-current'); });
+        }
+
+        function loadBatches(classId, selectedBatchId) {
+            batchSelect.innerHTML = '<option value="">Loading...</option>';
+            if (!classId) {
+                batchSelect.innerHTML = '<option value="">Select Class First</option>';
+                return;
+            }
+            fetch(getBatchesUrl + '?classId=' + classId)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    batchSelect.innerHTML = '<option value="">Select Batch</option>';
+                    data.forEach(function (b) {
+                        var opt = document.createElement('option');
+                        opt.value = b.value;
+                        opt.text = b.text;
+                        if (selectedBatchId && b.value == selectedBatchId) opt.selected = true;
+                        batchSelect.appendChild(opt);
+                    });
+                });
+        }
+
+        classSelect.addEventListener('change', function () { loadBatches(this.value); });
+
+        // Add button -> khali popup
+        document.getElementById('tmAdd').addEventListener('click', function () {
+            form.reset();
+            document.getElementById('MappingId').value = "0";
+            classSelect.value = "";
+            batchSelect.innerHTML = '<option value="">Select Class First</option>';
+            setMode(false);
+            modal.show();
+        });
+
+        // Edit button -> data bhara popup
+        document.querySelectorAll('.js-edit').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                fetch(getUrl + '?id=' + btn.dataset.id, { credentials: 'same-origin' })
+                    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+                    .then(function (data) {
+                        form.reset();
+                        document.getElementById('MappingId').value = data.mappingId;
+                        document.getElementById('subjectId').value = data.subjectId;
+                        document.getElementById('TeacherId').value = data.teacherId;
+                        classSelect.value = data.classId;
+                        loadBatches(data.classId, data.batchid);
+
+                        setMode(true);
+                        var row = document.getElementById('row-' + data.mappingId);
+                        if (row) row.classList.add('is-current');
+                        modal.show();
+                    })
+                    .catch(function () { alert('Could not load. Please refresh and try again.'); });
+            });
+        });
+
+        // Popup band hone par row highlight hata do
+        modalEl.addEventListener('hidden.bs.modal', function () {
+            document.querySelectorAll('.cm-row').forEach(function (r) { r.classList.remove('is-current'); });
+        });
+
+        // Validation fail hone par popup dobara kholo
+        @if (hasErrors)
+        {
+                <text>
+                    setMode(@(Model.MappingId > 0 ? "true" : "false"));
+                    if (classSelect.value) { loadBatches(classSelect.value, '@Model.Batchid'); }
+                    modal.show();
+                </text>
+        }
+
+        // Delete modal fill
+        document.getElementById('tmDelete').addEventListener('show.bs.modal', function (e) {
+            var b = e.relatedTarget;
+            document.getElementById('tmDeleteName').textContent = b.dataset.name;
+            document.getElementById('tmDeleteId').value = b.dataset.id;
+        });
+
+        // Live search
+        var rows = document.querySelectorAll('#tmList .cm-row');
+        document.getElementById('tmSearch').addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase(), shown = 0;
+            rows.forEach(function (r) {
+                var ok = r.dataset.search.indexOf(q) > -1;
+                r.style.display = ok ? '' : 'none';
+                if (ok) shown++;
+            });
+            document.getElementById('tmNoMatch').hidden = rows.length === 0 || shown > 0;
+        });
+
+        // Toast auto-hide
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+    </script>
+}

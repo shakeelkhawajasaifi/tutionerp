@@ -1,0 +1,552 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Models.Teachermaster
+@{
+    ViewData["Title"] = "Manage Teachers";
+    var list = (ViewBag.TeacherList as IEnumerable<ErpsoftwareTution.Areas.AdminPanel.Models.Teachermaster>)
+               ?? new List<ErpsoftwareTution.Areas.AdminPanel.Models.Teachermaster>();
+    int total = list.Count();
+    string dob = Model.DateOfBirth?.ToString("yyyy-MM-dd") ?? "";
+    string doj = Model.JoiningDate?.ToString("yyyy-MM-dd") ?? "";
+    bool hasErrors = !ViewData.ModelState.IsValid;
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<style>
+    /* Page level adjustments */
+    .tc-sec {
+        font-family: var(--font-head);
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin: 0 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+    }
+
+    .tc-wrap {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+    }
+
+    .tc-wrap .table {
+        margin: 0;
+    }
+
+    .tc-wrap thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--soft) !important;
+    }
+
+    .tc-table td {
+        vertical-align: middle;
+        font-size: 0.875rem;
+    }
+
+    .tc-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-weight: 600;
+    }
+
+    /* 🔥 POPUP WIDTH BADI KARNE KE LIYE CSS 🔥 */
+    .tc-modal-wide {
+        max-width: 95% !important; /* स्क्रीन की 95% जगह लेगा */
+        width: 1200px !important; /* पक्का 1200px चौड़ा होगा */
+    }
+
+    .tc-modal-body {
+        padding: 1.5rem 2rem;
+    }
+
+    .tc-modal-body .form-label {
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: var(--ink-2);
+        margin-bottom: 0.4rem;
+    }
+
+    /* टेक्स्ट बॉक्स को और खुला बनाया गया है */
+    .tc-modal-body .form-control,
+    .tc-modal-body .form-select {
+        padding: 0.6rem 0.85rem;
+        font-size: 0.95rem;
+        background-color: var(--paper);
+    }
+
+    .tc-modal-body .form-control:focus,
+    .tc-modal-body .form-select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+</style>
+
+<div class="cm cm-fit" id="tcPage">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cm-toast" id="cmToast" role="status">
+            <span>@TempData["Success"]</span>
+            <button type="button" aria-label="Close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <!-- HERO -->
+    <header class="pg-hero">
+        <div class="pg-crumb"><span>Admin</span><span>Teachers</span></div>
+        <div class="pg-hero-row">
+            <div>
+                <h1>Teachers</h1>
+                <p>Register teachers and manage their details.</p>
+            </div>
+            <div class="pg-hero-side">
+                <div class="pg-chip"><b>@total</b> @(total == 1 ? "teacher" : "teachers")</div>
+                <button type="button" class="pg-cta" id="tcAdd">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                    Add teacher
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LIST -->
+    <section aria-label="Existing teachers">
+        <div class="cm-tools">
+            <div class="cm-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input id="tcSearch" type="search" class="form-control" placeholder="Search by name, code or mobile" aria-label="Search teachers" />
+            </div>
+        </div>
+
+        @if (total > 0)
+        {
+            <div class="tc-wrap">
+                <table class="table table-hover tc-table" id="tcTable">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Designation</th>
+                            <th>Type</th>
+                            <th>Joined</th>
+                            <th class="text-end">Salary</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in list)
+                        {
+                            string full = (t.FirstName + " " + t.LastName).Trim();
+                            <tr data-search="@((full + " " + t.EmployeeCode + " " + t.MobileNumber).ToLower())">
+                                <td>
+                                    @if (!string.IsNullOrEmpty(t.ProfileImage))
+                                    {
+                                        <img src="@t.ProfileImage" class="tc-avatar" alt="" />
+                                    }
+                                    else
+                                    {
+                                        <span class="tc-avatar">@(t.FirstName.Substring(0, 1).ToUpper())</span>
+                                    }
+                                </td>
+                                <td>@t.EmployeeCode</td>
+                                <td class="fw-semibold">@t.Title @full</td>
+                                <td>@t.MobileNumber</td>
+                                <td>@t.Designation</td>
+                                <td>@t.EmployeeType</td>
+                                <td>@(t.JoiningDate?.ToString("dd MMM yyyy"))</td>
+                                <td class="text-end">@t.Salary.ToString("N2")</td>
+                                <td class="text-end text-nowrap">
+                                    <div class="cm-acts justify-content-end">
+                                        <button type="button" class="cm-act js-edit" data-id="@t.TeacherId">Edit</button>
+                                        <button type="button" class="cm-act del"
+                                                data-bs-toggle="modal" data-bs-target="#tcDelete"
+                                                data-id="@t.TeacherId" data-name="@full">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="cm-empty" id="tcNoMatch" hidden><b>No match</b>Try a different name, code or number.</div>
+        }
+        else
+        {
+            <div class="cm-empty"><b>No teachers yet</b>Use "Add teacher" to register your first teacher.</div>
+        }
+    </section>
+</div>
+
+<!-- ADD / EDIT POPUP (Ab bahut zyada Wide) -->
+<div class="modal fade cm-modal" id="tcModal" tabindex="-1" aria-labelledby="tcModalTitle" aria-hidden="true">
+    <!-- yahan tc-modal-wide class add ki gayi hai -->
+    <div class="modal-dialog tc-modal-wide modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="cm-form-top">
+                <h2 id="tcModalTitle">Add a teacher</h2>
+                <small id="tcModalSub">It will appear in the list right away.</small>
+                <button type="button" class="cm-x" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body tc-modal-body">
+                @if (hasErrors)
+                {
+                    <div class="text-danger fw-bold mb-3">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@e.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form id="tcForm" asp-area="AdminPanel" asp-controller="Teacher" asp-action="CreateTeacher" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="TeacherId" value="@Model.TeacherId" />
+
+                    <h6 class="tc-sec">Basic details</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-2">
+                            <label class="form-label">Title</label>
+                            <select name="Title" class="form-select">
+                                <option value="">Select</option>
+                                @foreach (var t in new[] { "Mr", "Mrs", "Miss", "Dr" })
+                                {
+                                    <option value="@t" selected="@(Model.Title == t)">@t</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label">First name *</label>
+                            <input name="FirstName" value="@Model.FirstName" class="form-control" required autocomplete="off" />
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label">Last name</label>
+                            <input name="LastName" value="@Model.LastName" class="form-control" autocomplete="off" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Father / Spouse name</label>
+                            <input name="FatherOrSpouseName" value="@Model.FatherOrSpouseName" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Gender *</label>
+                            <select name="Gender" class="form-select" required>
+                                <option value="">Select</option>
+                                @foreach (var g in new[] { "Male", "Female", "Other" })
+                                {
+                                    <option value="@g" selected="@(Model.Gender == g)">@g</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date of birth</label>
+                            <input type="date" name="DateOfBirth" value="@dob" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Name on ID card</label>
+                            <input name="NameOnIdCard" value="@Model.NameOnIdCard" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Profile photo (max 2 MB)</label>
+                            <input type="file" name="ProfileImageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                            <small class="text-secondary" id="photoNote" hidden>Current photo is kept unless you choose a new one.</small>
+                        </div>
+                    </div>
+
+                    <h6 class="tc-sec">Employment</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Employee code *</label>
+                            <input name="EmployeeCode" value="@Model.EmployeeCode" class="form-control" required autocomplete="off" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Employee type</label>
+                            <select name="EmployeeType" class="form-select">
+                                <option value="">Select</option>
+                                @foreach (var t in new[] { "Full-Time", "Part-Time", "Contract" })
+                                {
+                                    <option value="@t" selected="@(Model.EmployeeType == t)">@t</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Joining date</label>
+                            <input type="date" name="JoiningDate" value="@doj" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Department</label>
+                            <input name="Department" value="@Model.Department" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Designation</label>
+                            <input name="Designation" value="@Model.Designation" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Salary</label>
+                            <input type="number" step="0.01" min="0" name="Salary" value="@Model.Salary.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">RFID card no.</label>
+                            <input name="RfidCardNo" value="@Model.RfidCardNo" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h6 class="tc-sec">Contact and address</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Mobile number * (with country code)</label>
+                            <input name="MobileNumber" value="@Model.MobileNumber" class="form-control" placeholder="+91XXXXXXXXXX" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Alternate number</label>
+                            <input name="AlternateNumber" value="@Model.AlternateNumber" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="Email" value="@Model.Email" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Address line 1</label>
+                            <input name="AddressLine1" value="@Model.AddressLine1" class="form-control" placeholder="House no, street" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Address line 2</label>
+                            <input name="AddressLine2" value="@Model.AddressLine2" class="form-control" placeholder="Locality, landmark" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Country</label>
+                            <select name="CountryId" id="tcCountry" class="form-select">
+                                <option value="">Select country</option>
+                                @foreach (var c in (ViewBag.Countries as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>) ?? Enumerable.Empty<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>())
+                                {
+                                    <option value="@c.Value" selected="@(Model.CountryId.HasValue && c.Value == Model.CountryId.Value.ToString())">@c.Text</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">State</label>
+                            <select name="StateId" id="tcState" class="form-select">
+                                <option value="">Select state</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">City</label>
+                            <input name="CityName" value="@Model.CityName" class="form-control" placeholder="Type city name" autocomplete="off" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Postal code</label>
+                            <input name="PostalCode" value="@Model.PostalCode" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h6 class="tc-sec">Bank and identity</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">National / Tax ID</label>
+                            <input name="NationalOrTaxId" value="@Model.NationalOrTaxId" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Bank name</label>
+                            <input name="BankName" value="@Model.BankName" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Account holder name</label>
+                            <input name="BankHolderName" value="@Model.BankHolderName" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Account number</label>
+                            <input name="AccountNo" value="@Model.AccountNo" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">IFSC / SWIFT code</label>
+                            <input name="IfscOrSwiftCode" value="@Model.IfscOrSwiftCode" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">IBAN number</label>
+                            <input name="IbanNumber" value="@Model.IbanNumber" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h6 class="tc-sec">Nominee & Login</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Nominee name</label>
+                            <input name="NomineeName" value="@Model.NomineeName" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Relation</label>
+                            <input name="NomineeRelation" value="@Model.NomineeRelation" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Username</label>
+                            <input name="Username" value="@Model.Username" class="form-control" autocomplete="off" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Password <span id="pwNote" hidden>(leave blank to keep current)</span></label>
+                            <input type="password" name="Password" class="form-control" autocomplete="new-password" />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Remarks</label>
+                        <textarea name="Remarks" rows="3" class="form-control">@Model.Remarks</textarea>
+                    </div>
+
+                    <button type="submit" id="tcSubmit" class="cm-btn">Save teacher</button>
+                    <a href="#" class="cm-cancel" data-bs-dismiss="modal" id="tcCancel">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION -->
+<div class="modal fade" id="tcDelete" tabindex="-1" aria-labelledby="tcDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-area="AdminPanel" asp-controller="Teacher" asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="tcDeleteId" />
+                <div class="modal-body p-4 text-center">
+                    <h5 id="tcDeleteTitle" class="fw-bold mb-2">Delete this teacher?</h5>
+                    <p class="mb-4 text-secondary"><strong id="tcDeleteName"></strong> will be removed. This can't be undone.</p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-light fw-semibold px-4" data-bs-dismiss="modal">Keep</button>
+                        <button type="submit" class="btn btn-danger fw-semibold px-4">Delete</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        var createUrl = '@Url.Action("CreateTeacher", "Teacher", new { area = "AdminPanel" })';
+        var updateUrl = '@Url.Action("UpdateTeacher", "Teacher", new { area = "AdminPanel" })';
+        var getUrl    = '@Url.Action("GetTeacher", "Teacher", new { area = "AdminPanel" })';
+        var statesUrl = '@Url.Action("GetStates", "Teacher", new { area = "AdminPanel" })';
+
+        var form    = document.getElementById('tcForm');
+        var modalEl = document.getElementById('tcModal');
+        var modal   = new bootstrap.Modal(modalEl);
+
+        var countrySel = document.getElementById('tcCountry');
+        var stateSel   = document.getElementById('tcState');
+
+        function loadStates(countryId, selectedId) {
+            stateSel.innerHTML = '<option value="">Select state</option>';
+            if (!countryId) return Promise.resolve();
+            return fetch(statesUrl + '?countryId=' + encodeURIComponent(countryId), { credentials: 'same-origin' })
+                .then(function (r) { return r.json(); })
+                .then(function (list) {
+                    list.forEach(function (s) {
+                        var o = document.createElement('option');
+                        o.value = s.id;
+                        o.textContent = s.name;
+                        if (selectedId != null && String(selectedId) === String(s.id)) o.selected = true;
+                        stateSel.appendChild(o);
+                    });
+                })
+                .catch(function () { });
+        }
+        countrySel.addEventListener('change', function () { loadStates(this.value, null); });
+
+        function fitPage() {
+            var el = document.getElementById('tcPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(420, window.innerHeight - top) + 'px');
+            el.style.maxHeight = 'none';
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+
+        function setMode(isEdit) {
+            form.action = isEdit ? updateUrl : createUrl;
+            modalEl.classList.toggle('is-edit', isEdit);
+            document.getElementById('tcModalTitle').textContent = isEdit ? 'Edit teacher' : 'Add a teacher';
+            document.getElementById('tcModalSub').textContent = isEdit ? 'Change the details and save.' : 'It will appear in the list right away.';
+            document.getElementById('tcSubmit').textContent = isEdit ? 'Update teacher' : 'Save teacher';
+            document.getElementById('pwNote').hidden = !isEdit;
+            document.getElementById('photoNote').hidden = !isEdit;
+        }
+
+        document.getElementById('tcAdd').addEventListener('click', function () {
+            form.reset();
+            setMode(false);
+            loadStates(countrySel.value, null);
+            modal.show();
+        });
+
+        document.querySelectorAll('.js-edit').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                fetch(getUrl + '?id=' + btn.dataset.id, { credentials: 'same-origin' })
+                    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+                    .then(function (data) {
+                        form.reset();
+                        var map = {};
+                        Array.prototype.forEach.call(form.elements, function (el) {
+                            if (el.name) map[el.name.toLowerCase()] = el;
+                        });
+                        Object.keys(data).forEach(function (k) {
+                            var el = map[k.toLowerCase()];
+                            if (el && el.type !== 'file' && k.toLowerCase() !== 'stateid') el.value = data[k] == null ? '' : data[k];
+                        });
+                        setMode(true);
+                        loadStates(data.countryId, data.stateId).then(function () { modal.show(); });
+                    })
+                    .catch(function () { alert('Could not load this teacher. Please refresh and try again.'); });
+            });
+        });
+
+        @if (hasErrors)
+        {
+            <text>setMode(false); loadStates(countrySel.value, '@Model.StateId'); modal.show();</text>
+        }
+
+        document.getElementById('tcDelete').addEventListener('show.bs.modal', function (e) {
+            var b = e.relatedTarget;
+            document.getElementById('tcDeleteName').textContent = b.dataset.name;
+            document.getElementById('tcDeleteId').value = b.dataset.id;
+        });
+
+        var rows = document.querySelectorAll('#tcTable tbody tr');
+        var searchBox = document.getElementById('tcSearch');
+        searchBox.addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase(), shown = 0;
+            rows.forEach(function (r) {
+                var ok = r.dataset.search.indexOf(q) > -1;
+                r.style.display = ok ? '' : 'none';
+                if (ok) shown++;
+            });
+            var nm = document.getElementById('tcNoMatch');
+            if (nm) nm.hidden = rows.length === 0 || shown > 0;
+        });
+
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+    </script>
+}

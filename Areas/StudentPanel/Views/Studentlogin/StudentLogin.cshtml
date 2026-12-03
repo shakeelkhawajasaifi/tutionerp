@@ -1,0 +1,103 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Models.StudentRegistration
+
+@{
+    ViewData["Title"] = "Student Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ErpsoftwareTution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Sirf zaruri CSS: baaki layout Bootstrap classes se -->
+    <style>
+        body { font-family: 'Roboto', sans-serif; background: linear-gradient(120deg, #ffe7c7 0%, #fff 55%); }
+        .form-control { border: 1px solid #000; border-radius: 8px; }
+        .form-control:focus { border-color: #000; box-shadow: none; }
+        .form-card { border-radius: 40px 40px 40px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid min-vh-100 px-4 px-lg-5 py-3">
+
+    <!-- Brand -->
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="d-inline-flex align-items-center gap-2 text-dark text-decoration-none fs-4 fw-bold mb-3">
+        <i class="fa-solid fa-graduation-cap"></i> Erpsoftware<span class="fw-normal">Tution</span>
+    </a>
+
+    <div class="row align-items-center g-4">
+
+        <!-- LEFT: welcome + image -->
+        <div class="col-lg-6">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="fw-bold display-6 mb-3">Welcome back, <span class="text-warning">Student</span></h1>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Check your <b class="text-dark">attendance</b></li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>See <b class="text-dark">fees &amp; receipts</b></li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>View <b class="text-dark">exam results</b></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="~/imagesbanner/backgroundimage.png" class="img-fluid" alt="Student login" onerror="this.style.display='none'" />
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: login card -->
+        <div class="col-lg-6">
+            <div class="form-card bg-white shadow p-4 p-md-5 mx-auto" style="max-width: 520px;">
+
+                <h2 class="fw-bold mb-1">Student Login</h2>
+                <p class="text-secondary mb-4">Sign in to continue to your dashboard.</p>
+
+                <form asp-area="StudentPanel" asp-controller="Studentlogin" asp-action="Studentlogin" method="post">
+
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Email" class="form-control" placeholder="Email" autocomplete="username" />
+                        <label asp-for="Email">Email</label>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating mb-4 position-relative">
+                        <input asp-for="Password" type="password" class="form-control pe-5" placeholder="Password" autocomplete="current-password" />
+                        <label asp-for="Password">Password</label>
+                        <button type="button" id="pwToggle" class="btn btn-sm position-absolute top-50 end-0 translate-middle-y me-2" aria-label="Show or hide password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning fs-5 w-100 py-2">Login</button>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Password show / hide
+    var pw = document.getElementById("Password");
+    var toggle = document.getElementById("pwToggle");
+    if (pw && toggle) {
+        toggle.addEventListener("click", function () {
+            var show = pw.type === "password";
+            pw.type = show ? "text" : "password";
+            toggle.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+        });
+    }
+</script>
+
+</body>
+</html>

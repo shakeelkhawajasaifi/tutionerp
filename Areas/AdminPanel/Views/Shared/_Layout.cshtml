@@ -1,0 +1,365 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @* Theme tokens (--ink, --soft, --line, --accent ...) yahin se aate hain; Bootstrap ke BAAD load hona zaruri hai *@
+    <link rel="stylesheet" href="~/css/admin-theme.css" />
+
+    <style>
+        :root {
+            --sidebar-w: 248px;
+            --header-h: 60px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { margin: 0; height: 100%; }
+
+        a { color: var(--ink); }
+
+        /* ---------- Shell grid ---------- */
+        .shell {
+            display: grid;
+            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+            grid-template-rows: var(--header-h) 1fr auto;
+            grid-template-areas:
+                "sidebar header"
+                "sidebar main"
+                "sidebar footer";
+            min-height: 100vh;
+        }
+
+        /* ---------- Sidebar (soft grey panel, rounded) ---------- */
+        .sidebar {
+            grid-area: sidebar;
+            align-self: start;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: .75rem;
+        }
+
+        .sidebar-inner {
+            height: 100%;
+            background: var(--soft);
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: .5rem .6rem 1rem;
+        }
+
+        .sidebar-brand {
+            color: var(--ink);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            padding: .75rem .6rem 1rem;
+            font-size: .95rem;
+            font-weight: 600;
+        }
+
+            .sidebar-brand .mark {
+                width: 30px;
+                height: 30px;
+                border-radius: .5rem;
+                background: var(--btn-bg);
+                color: var(--btn-fg);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: .75rem;
+            }
+
+        .sidebar-label {
+            color: var(--muted);
+            font-size: .78rem;
+            font-weight: 500;
+            padding: 1rem .75rem .4rem;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 2px;
+        }
+
+            .sidebar-nav a {
+                display: flex;
+                align-items: center;
+                gap: .65rem;
+                color: var(--ink-2);
+                text-decoration: none;
+                font-size: .875rem;
+                font-weight: 500;
+                padding: .5rem .75rem;
+                border-radius: .5rem;
+                transition: background-color .15s, color .15s;
+            }
+
+                .sidebar-nav a:hover { background: rgba(0,0,0,.05); color: var(--ink); }
+
+                .sidebar-nav a.active {
+                    background: var(--line);
+                    color: var(--ink);
+                    font-weight: 600;
+                }
+
+            .sidebar-nav .dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--muted);
+                flex-shrink: 0;
+                opacity: .6;
+            }
+
+            .sidebar-nav a.active .dot { background: var(--accent); opacity: 1; }
+
+        /* ---------- Header ---------- */
+        .topheader {
+            grid-area: header;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+            .topheader .page-title {
+                font-size: .9rem;
+                font-weight: 500;
+                color: var(--muted);
+            }
+
+                .topheader .page-title b { color: var(--ink); font-weight: 600; }
+
+            .topheader .user-chip {
+                display: flex;
+                align-items: center;
+                gap: .6rem;
+                font-size: .85rem;
+                color: var(--ink-2);
+            }
+
+                .topheader .user-chip .avatar {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                    background: var(--accent-soft);
+                    color: var(--accent);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 600;
+                    font-size: .8rem;
+                }
+
+                .topheader .user-chip a {
+                    color: var(--ink-2);
+                    text-decoration: none;
+                    font-weight: 500;
+                    border: 1px solid var(--line);
+                    border-radius: .5rem;
+                    padding: .25rem .65rem;
+                    transition: background-color .15s;
+                }
+
+                    .topheader .user-chip a:hover { background: var(--hover); }
+
+            .topheader .badge-role {
+                font-size: .72rem;
+                font-weight: 600;
+                background: var(--accent-soft);
+                color: var(--accent);
+                padding: .2rem .55rem;
+                border-radius: 999px;
+            }
+
+        /* ---------- Main content ---------- */
+        .main-content {
+            grid-area: main;
+            min-width: 0;
+            padding: 0;
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #fff;
+        }
+
+            .btn-teal:hover {
+                background: var(--teal-dk);
+                border-color: var(--teal-dk);
+                color: #fff;
+            }
+
+        /* ---------- Footer ---------- */
+        .site-footer {
+            grid-area: footer;
+            background: var(--paper);
+            border-top: 1px solid var(--line);
+            padding: .75rem 1.5rem;
+            text-align: center;
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        /* ---------- Mobile ---------- */
+        @@media (max-width: 860px) {
+            .shell {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "header"
+                    "main"
+                    "footer";
+            }
+
+            .sidebar { display: none; }
+
+            .topheader { padding: 0 1rem; }
+
+            .topheader .user-chip > span:not(.badge-role):not(.avatar) { display: none; }
+        }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    @{
+        string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+        string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+        bool loggedIn = Context.Session.GetString("AdminEmail") != null;
+
+        // ------------------------------------------------------------------
+        // SIDEBAR MENU  -  yahin se menu badlo (Group, Text, Controller, Action)
+        // Action ka naam wahi likho jo controller me method ka naam hai.
+        // ------------------------------------------------------------------
+        var menu = new (string Group, string Text, string Controller, string Action)[]
+        {
+            ("Overview",   "Dashboard",              "Dashboard",            "Dashboard"),
+
+            ("Academics",  "Courses",                "Coursecreate",          "Coursecreate"),
+            ("Academics",  "Classes",                "ClassMaster",           "createclass"),
+            ("Academics",  "Subjects",               "SubjectMaster",         "CreateSubject"),
+            ("Academics",  "Batches",                "Batch",                 "Batchcreate"),
+
+            ("People",     "Students",               "StudentRegistration",   "StudentRegistration"),
+            ("People",     "Teachers",               "Teacher",               "TeacherRegistration"),
+            ("People",     "Subject - Teacher",      "SubjectTeacherMapping", "SubjectTeacherMapping"),
+
+            ("Timetable",  "Create Timetable",       "CreateTimeTable",       "CreateTimeTable"),
+            ("Timetable",  "View Timetable",         "ViewTimeTable",         "ViewTimeTable"),
+            ("Timetable",  "Batch Time Assign",      "BatchTimeAssign",       "BatchTimeAssign"),
+
+            ("Content",    "PDF Notes",              "Pdfnotes",              "Pdfnotes"),
+            ("Content",    "Course Videos",          "Uploadcoursevideo",     "Uploadcoursevideo"),
+        };
+
+        // AdminLogin controller me 2+ page hain (Dash / Registration), isliye wahan action bhi match karte hain
+        bool IsActive(string controller, string action) =>
+            string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase)
+            && (!string.Equals(controller, "AdminLogin", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase));
+    }
+
+    <div class="shell">
+
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <a class="sidebar-brand" asp-area="AdminPanel" asp-controller="Dashboard" asp-action="Dashboard">
+                    <span class="mark">AP</span> Admin Panel
+                </a>
+
+                @if (loggedIn)
+                {
+                    foreach (var group in menu.GroupBy(m => m.Group))
+                    {
+                        <div class="sidebar-label">@group.Key</div>
+                        <ul class="sidebar-nav">
+                            @foreach (var m in group)
+                            {
+                                <li>
+                                    <a asp-area="AdminPanel" asp-controller="@m.Controller" asp-action="@m.Action"
+                                       class="@(IsActive(m.Controller, m.Action) ? "active" : "")">
+                                        <span class="dot"></span> @m.Text
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                }
+
+                <div class="sidebar-label">Account</div>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a asp-area="AdminPanel" asp-controller="AdminLogin" asp-action="Registration"
+                           class="@(IsActive("AdminLogin", "Registration") ? "active" : "")">
+                            <span class="dot"></span> Register Admin
+                        </a>
+                    </li>
+                    @if (!loggedIn)
+                    {
+                        <li>
+                            <a asp-area="AdminPanel" asp-controller="AdminLogin" asp-action="Login"
+                               class="@(IsActive("AdminLogin", "Login") ? "active" : "")">
+                                <span class="dot"></span> Login
+                            </a>
+                        </li>
+                    }
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index"><span class="dot"></span> Site Home</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <header class="topheader">
+            <span class="page-title"><b>@ViewData["Title"]</b></span>
+            <div class="user-chip">
+                @if (Context.Session.GetString("AdminEmail") != null)
+                {
+                    <span class="badge-role">Admin</span>
+                    <span class="avatar">@Context.Session.GetString("AdminEmail")!.Substring(0, 1).ToUpper()</span>
+                    <span>@Context.Session.GetString("AdminEmail")</span>
+                    <a asp-area="AdminPanel" asp-controller="AdminLogin" asp-action="Logout" class="ms-1">Logout</a>
+                }
+                else
+                {
+                    <span>Guest</span>
+                }
+            </div>
+        </header>
+
+        <main class="main-content">
+            @RenderBody()
+        </main>
+
+        <footer class="site-footer">
+            &copy; @DateTime.Now.Year &middot; ErpsoftwareTution Admin Panel
+        </footer>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

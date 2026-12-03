@@ -1,0 +1,392 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>@ViewData["Title"] - ErpsoftwareTution</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/erp-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ErpsoftwareTution.styles.css" asp-append-version="true" />
+
+    <style>
+        /* ===== White + gray-border theme ===== */
+        :root {
+            color-scheme: light;
+            --white: #ffffff;
+            --ink: #0f172a;
+            --ink-2: #334155;
+            --muted: #64748b;
+            --border: #dfe3ea;        /* main gray border */
+            --border-soft: #eceff4;   /* inner dividers */
+            --hover-bg: #f6f7f9;
+            --black: #111111;
+            --radius: 10px;
+        }
+
+        html, body { background: var(--white); }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main { flex: 1 0 auto; background: var(--white); }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid rgba(17, 17, 17, .3);
+            outline-offset: 2px;
+        }
+
+        /* ===== Topbar ===== */
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            font-size: .8rem;
+            color: var(--ink-2);
+            padding: .5rem 0;
+        }
+        .topbar .cells { display: flex; justify-content: space-between; gap: .5rem; }
+        .topbar .cells > div { display: flex; gap: .5rem; }
+        .topbar .cell {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .35rem .85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .topbar i { color: var(--ink); }
+
+        /* ===== Header ===== */
+        .site-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: .75rem 0;
+            z-index: 1030;
+        }
+        .site-header .navbar { padding: 0; }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -.01em;
+        }
+        .brand:hover { color: var(--ink); }
+        .brand b { font-weight: 800; }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: var(--black);
+            color: #fff;
+            border-radius: 9px;
+            font-size: 1rem;
+        }
+
+        .navbar-brand.brand { margin-right: 1.25rem; padding: 0; }
+
+        /* Each menu item: its own gray border box */
+        .navbar-nav { gap: .5rem; }
+        .navbar-nav .nav-link {
+            color: var(--ink-2);
+            font-weight: 500;
+            font-size: .88rem;
+            padding: .5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--white);
+            transition: background .15s ease, color .15s ease, border-color .15s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: var(--black);
+            background: var(--hover-bg);
+            border-color: #c5cbd5;
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: .4rem .6rem;
+        }
+        .navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(17, 17, 17, .12); }
+
+        /* ===== Black buttons ===== */
+        .btn-black {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            background: var(--black);
+            color: #fff;
+            font-weight: 600;
+            font-size: .86rem;
+            border: 1px solid var(--black);
+            border-radius: var(--radius);
+            padding: .5rem 1.05rem;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+        }
+        .btn-black:hover {
+            color: #fff;
+            background: #2b2b2b;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            flex-shrink: 0;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            color: var(--ink-2);
+            font-size: .9rem;
+            padding: 2.5rem 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1.3fr;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .footer-cell { padding: 1.75rem 1.6rem; }
+        .footer-cell + .footer-cell { border-left: 1px solid var(--border); }
+
+        .site-footer h6 {
+            font-weight: 700;
+            color: var(--ink);
+            font-size: .95rem;
+            margin: 0 0 1rem;
+            padding-bottom: .75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .footer-about {
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 1rem 0 1.25rem;
+            font-size: .88rem;
+        }
+
+        .footer-links, .footer-contact { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { border-bottom: 1px dashed var(--border); }
+        .footer-links li:last-child { border-bottom: 0; }
+        .footer-links a {
+            display: block;
+            padding: .6rem 0;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .15s ease, padding-left .15s ease;
+        }
+        .footer-links a:hover { color: var(--black); padding-left: 6px; }
+
+        .footer-contact li {
+            display: flex;
+            gap: .7rem;
+            padding: .6rem 0;
+            border-bottom: 1px dashed var(--border);
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        .footer-contact li:last-child { border-bottom: 0; }
+        .footer-contact i { width: 16px; margin-top: .2rem; color: var(--ink); flex-shrink: 0; }
+
+        .social { display: flex; gap: .5rem; flex-wrap: wrap; }
+        .social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--ink);
+            text-decoration: none;
+            transition: all .15s ease;
+        }
+        .social a:hover { background: var(--black); border-color: var(--black); color: #fff; }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-top: 1.25rem;
+            padding: .85rem 1.1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: .8rem;
+        }
+        .footer-bottom a { color: var(--muted); text-decoration: none; }
+        .footer-bottom a:hover { color: var(--black); }
+
+        /* ===== Back to top ===== */
+        .to-top {
+            position: fixed;
+            right: 20px; bottom: 20px;
+            width: 42px; height: 42px;
+            display: none;
+            align-items: center; justify-content: center;
+            background: var(--black);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 1040;
+        }
+        .to-top.show { display: inline-flex; }
+
+        @@media (max-width: 991.98px) {
+            .navbar-brand.brand { margin-right: 0; }
+            .navbar-collapse { padding-top: 1rem; }
+            .navbar-nav .nav-link { padding: .65rem 1rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-cell + .footer-cell { border-left: 0; border-top: 1px solid var(--border); }
+        }
+
+        @@media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar d-none d-md-block">
+        <div class="container cells">
+            <div>
+                <span class="cell"><i class="fa-solid fa-phone"></i>+91 98765 43210</span>
+                <span class="cell"><i class="fa-solid fa-envelope"></i>support@erpsoftwaretution.com</span>
+            </div>
+            <div>
+                <span class="cell"><i class="fa-solid fa-clock"></i>Mon – Sat, 9:00 AM – 7:00 PM</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span>Erpsoftware<b>Tution</b></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-lg-auto">
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#roles">Who uses it</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                    </ul>
+                    <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
+                        <a class="btn-black" asp-area="" asp-controller="TuitionRegistration" asp-action="TuitionRegistration">
+                            <i class="fa-solid fa-book-open-reader"></i> Tuition Registration
+                        </a>
+                        <a class="btn-black" asp-area="AdminPanel" asp-controller="AdminLogin" asp-action="Login">
+                            <i class="fa-solid fa-user-shield"></i> Admin Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-cell">
+                    <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span>Erpsoftware<b>Tution</b></span>
+                    </a>
+                    <p class="footer-about">One place to run your coaching centre: admissions, batches, attendance, fees, exams and parent updates.</p>
+                    <div class="social">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-cell">
+                    <h6>Quick links</h6>
+                    <ul class="footer-links">
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how">How it works</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy policy</a></li>
+                        <li><a asp-area="" asp-controller="TuitionRegistration" asp-action="TuitionRegistration">Tuition registration</a></li>
+                        <li><a asp-area="AdminPanel" asp-controller="AdminLogin" asp-action="Login">Admin login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-cell">
+                    <h6>Contact us</h6>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i> <span>Your Institute Address, City, State - 000000</span></li>
+                        <li><i class="fa-solid fa-phone"></i> <span>+91 98765 43210</span></li>
+                        <li><i class="fa-solid fa-envelope"></i> <span>support@erpsoftwaretution.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 ErpsoftwareTution. All rights reserved.</span>
+                <span><a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var toTop = document.getElementById('toTop');
+            function onScroll() {
+                var y = window.scrollY || document.documentElement.scrollTop;
+                toTop.classList.toggle('show', y > 400);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+            onScroll();
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

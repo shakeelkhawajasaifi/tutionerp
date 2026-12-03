@@ -1,0 +1,208 @@
+﻿@model ErpsoftwareTution.Areas.Superbackoffice.Models.SuperBackoffice
+
+@{
+    ViewData["Title"] = "Register Super Admin";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+            :root {
+                --bg-body: #f4f4f5;
+                --card-bg: #ffffff;
+                --ink: #111827;
+                --ink-2: #374151;
+                --muted: #6b7280;
+                --line: #e5e7eb;
+                --btn-bg: #0f172a;
+                --btn-fg: #ffffff;
+                --accent: #5b5bd6;
+            }
+
+            body {
+                background-color: var(--bg-body);
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem 1rem;
+                margin: 0;
+            }
+
+            .auth-card {
+                background: var(--card-bg);
+                border-radius: 0.75rem;
+                border: 1px solid var(--line);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+                width: 100%;
+                max-width: 480px;
+                padding: 2.5rem 2rem;
+            }
+
+            .brand-header {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+
+            .brand-icon {
+                width: 50px;
+                height: 50px;
+                background: var(--btn-bg);
+                border-radius: 0.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.25rem;
+                margin: 0 auto 1rem auto;
+            }
+
+            h2 {
+                font-weight: 600;
+                font-size: 1.4rem;
+                color: var(--ink);
+                margin-bottom: 0.25rem;
+            }
+
+            .subtitle {
+                color: var(--muted);
+                font-size: 0.9rem;
+            }
+
+            .form-label {
+                font-weight: 500;
+                font-size: 0.85rem;
+                color: var(--ink-2);
+                margin-bottom: 0.4rem;
+            }
+
+            .input-group-custom {
+                position: relative;
+            }
+
+                .input-group-custom i {
+                    position: absolute;
+                    left: 1rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: var(--muted);
+                    font-size: 0.95rem;
+                }
+
+            .form-control {
+                padding: 0.65rem 1rem 0.65rem 2.5rem;
+                font-size: 0.95rem;
+                border-radius: 0.5rem;
+                border: 1px solid var(--line);
+                background-color: var(--card-bg);
+                color: var(--ink);
+                transition: all 0.2s;
+            }
+
+                .form-control:focus {
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.15);
+                }
+
+            .btn-register {
+                background: var(--btn-bg);
+                color: var(--btn-fg);
+                font-weight: 500;
+                padding: 0.65rem;
+                border-radius: 0.5rem;
+                border: none;
+                width: 100%;
+                transition: opacity 0.2s;
+                margin-top: 1rem;
+            }
+
+                .btn-register:hover {
+                    opacity: 0.9;
+                }
+
+            .login-link {
+                color: var(--muted);
+                font-size: 0.85rem;
+                text-align: center;
+                margin-top: 1.5rem;
+            }
+
+                .login-link a {
+                    color: var(--accent);
+                    font-weight: 500;
+                    text-decoration: none;
+                }
+
+                    .login-link a:hover {
+                        text-decoration: underline;
+                    }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="brand-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2>Create Admin Account</h2>
+            <p class="subtitle">Register a new Super Admin</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" style="font-size: 0.85rem;"></div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label">Full Name</label>
+                <div class="input-group-custom">
+                    <i class="fa-regular fa-user"></i>
+                    <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+                </div>
+                <span asp-validation-for="FullName" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email Address</label>
+                <div class="input-group-custom">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input asp-for="Email" class="form-control" placeholder="name@company.com" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label">Password</label>
+                <div class="input-group-custom">
+                    <i class="fa-solid fa-lock"></i>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+                </div>
+                <span asp-validation-for="Password" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <button type="submit" class="btn-register">
+                Register Admin
+            </button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a asp-action="Login">Login here</a>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>
+</html>

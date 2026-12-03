@@ -1,0 +1,254 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Models.CreateCourses
+@using ErpsoftwareTution.Areas.AdminPanel.Models
+@{
+    ViewData["Title"] = "Create Course";
+    var list = (ViewBag.CourseList as IEnumerable<CreateCourses>) ?? new List<CreateCourses>();
+    int total = list.Count();
+    bool hasErrors = !ViewData.ModelState.IsValid;
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<div class="cm cm-fit" id="tmPage"
+     style="--cols: 2.2rem minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) 8.5rem;">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cm-toast" id="cmToast" role="status">
+            <span>@TempData["Success"]</span>
+            <button type="button" aria-label="Close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger py-2">@TempData["Error"]</div>
+    }
+
+    <header class="cm-head">
+        <div>
+            <h1>Create Course</h1>
+            <p>Add the courses your institute offers, each with a unique code.</p>
+        </div>
+        <div class="tm-side">
+            <div class="cm-count"><b class="num">@total</b> @(total == 1 ? "course" : "courses")</div>
+            <button type="button" class="tm-add" id="tmAdd">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Create Course
+            </button>
+        </div>
+    </header>
+
+    <!-- LIST -->
+    <section aria-label="Existing courses">
+        <div class="cm-tools">
+            <div class="cm-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input id="tmSearch" type="search" class="form-control" placeholder="Search by course name or code" aria-label="Search courses" />
+            </div>
+        </div>
+
+        @if (total > 0)
+        {
+            <div class="tm-head tm-cols" aria-hidden="true">
+                <span></span>
+                <span>Code</span>
+                <span>Course name</span>
+                <span>Created</span>
+                <span class="tm-actions">Actions</span>
+            </div>
+        }
+
+        <div class="cm-list" id="tmList">
+            @if (total > 0)
+            {
+                int i = 0;
+                foreach (var c in list)
+                {
+                    var initial = string.IsNullOrEmpty(c.CourseName) ? "?" : c.CourseName.Substring(0, 1).ToUpper();
+                    <article class="cm-row" id="row-@c.CourseId" style="--i:@(i++)"
+                             data-search="@((c.CourseName + " " + c.Coursecode).ToLower())">
+                        <div class="cm-badge num" title="Course">@initial</div>
+                        <div class="tm-cell teacher" data-label="Code">@c.Coursecode</div>
+                        <div class="tm-cell" data-label="Course">@c.CourseName</div>
+                        <div class="tm-cell" data-label="Created">@c.CreatedDate.ToString("dd MMM yyyy")</div>
+                        <div class="cm-acts">
+                            <button type="button" class="cm-act js-edit" data-id="@c.CourseId">Edit</button>
+                            <button type="button" class="cm-act del"
+                                    data-bs-toggle="modal" data-bs-target="#tmDelete"
+                                    data-id="@c.CourseId" data-name="@c.CourseName (@c.Coursecode)">
+                                Delete
+                            </button>
+                        </div>
+                    </article>
+                }
+            }
+            else
+            {
+                <div class="cm-empty"><b>No course yet</b>Use "Create Course" to add the first one.</div>
+            }
+        </div>
+        <div class="cm-empty" id="tmNoMatch" hidden><b>No match</b>Try a different search term.</div>
+    </section>
+</div>
+
+<!-- ADD / EDIT POPUP -->
+<div class="modal fade cm-modal" id="tmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="cm-form-top">
+                <h2 id="tmModalTitle">Create course</h2>
+                <small id="tmModalSub">Enter the course name and a unique code.</small>
+                <button type="button" class="cm-x" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body cm-form-body">
+                @if (hasErrors)
+                {
+                    <div class="text-danger fw-semibold small mb-2">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@e.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form id="tmForm" asp-area="AdminPanel" asp-controller="Coursecreate" asp-action="Coursecreate" method="post" class="d-grid gap-2">
+                    <input type="hidden" name="CourseId" id="CourseId" value="@Model.CourseId" />
+
+                    <div>
+                        <label for="CourseName">Course name</label>
+                        <input type="text" name="CourseName" id="CourseName" class="form-control"
+                               placeholder="e.g. Mathematics Foundation" maxlength="150" value="@Model.CourseName" required autocomplete="off" />
+                    </div>
+
+                    <div>
+                        <label for="Coursecode">Course code</label>
+                        <input type="text" readonly name="Coursecode" id="Coursecode" class="form-control text-uppercase"
+                               placeholder="e.g. MATH101" maxlength="30" value="@Model.Coursecode" required autocomplete="off" />
+                    </div>
+
+                    <div class="mt-1">
+                        <button type="submit" id="tmSubmit" class="cm-btn">Save course</button>
+                        <a href="#" class="cm-cancel" data-bs-dismiss="modal">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete confirmation -->
+<div class="modal fade" id="tmDelete" tabindex="-1" aria-labelledby="tmDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <form asp-area="AdminPanel" asp-controller="Coursecreate" asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="tmDeleteId" />
+                <div class="modal-body">
+                    <h5 id="tmDeleteTitle" class="fw-bold mb-2">Delete this course?</h5>
+                    <p class="text-secondary"><strong id="tmDeleteName"></strong> will be removed. This can't be undone.</p>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-light fw-semibold" data-bs-dismiss="modal">Keep</button>
+                        <button type="submit" class="btn btn-danger fw-semibold">Delete</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var createUrl = '@Url.Action("Coursecreate", "Coursecreate", new { area = "AdminPanel" })';
+        var updateUrl = '@Url.Action("UpdateCourse", "Coursecreate", new { area = "AdminPanel" })';
+        var getUrl    = '@Url.Action("GetCourse", "Coursecreate", new { area = "AdminPanel" })';
+
+        var form    = document.getElementById('tmForm');
+        var modalEl = document.getElementById('tmModal');
+        var modal   = new bootstrap.Modal(modalEl);
+
+        function fitPage() {
+            var el = document.getElementById('tmPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(360, window.innerHeight - top) + 'px');
+            el.style.maxHeight = 'none';
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+        window.addEventListener('load', fitPage);
+
+        function setMode(isEdit) {
+            form.action = isEdit ? updateUrl : createUrl;
+            modalEl.classList.toggle('is-edit', isEdit);
+            document.getElementById('tmModalTitle').textContent = isEdit ? 'Edit course' : 'Create course';
+            document.getElementById('tmModalSub').textContent = isEdit ? 'Change the details and save.' : 'Enter the course name and a unique code.';
+            document.getElementById('tmSubmit').textContent = isEdit ? 'Update course' : 'Save course';
+            document.querySelectorAll('.cm-row').forEach(function (r) { r.classList.remove('is-current'); });
+        }
+
+        // Add -> khali popup
+        document.getElementById('tmAdd').addEventListener('click', function () {
+            form.reset();
+            document.getElementById('CourseId').value = "0";
+            setMode(false);
+            modal.show();
+        });
+
+        // Edit -> data bhara popup
+        document.querySelectorAll('.js-edit').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                fetch(getUrl + '?id=' + btn.dataset.id, { credentials: 'same-origin' })
+                    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+                    .then(function (data) {
+                        form.reset();
+                        document.getElementById('CourseId').value = data.courseId;
+                        document.getElementById('CourseName').value = data.courseName;
+                        document.getElementById('Coursecode').value = data.coursecode;
+
+                        setMode(true);
+                        var row = document.getElementById('row-' + data.courseId);
+                        if (row) row.classList.add('is-current');
+                        modal.show();
+                    })
+                    .catch(function () { alert('Could not load. Please refresh and try again.'); });
+            });
+        });
+
+        modalEl.addEventListener('hidden.bs.modal', function () {
+            document.querySelectorAll('.cm-row').forEach(function (r) { r.classList.remove('is-current'); });
+        });
+
+        // Validation fail hone par popup dobara kholo
+        @if (hasErrors)
+        {
+            <text>
+            setMode(@(Model.CourseId > 0 ? "true" : "false"));
+            modal.show();
+            </text>
+        }
+
+        // Delete modal fill
+        document.getElementById('tmDelete').addEventListener('show.bs.modal', function (e) {
+            var b = e.relatedTarget;
+            document.getElementById('tmDeleteName').textContent = b.dataset.name;
+            document.getElementById('tmDeleteId').value = b.dataset.id;
+        });
+
+        // Live search
+        var rows = document.querySelectorAll('#tmList .cm-row');
+        document.getElementById('tmSearch').addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase(), shown = 0;
+            rows.forEach(function (r) {
+                var ok = r.dataset.search.indexOf(q) > -1;
+                r.style.display = ok ? '' : 'none';
+                if (ok) shown++;
+            });
+            document.getElementById('tmNoMatch').hidden = rows.length === 0 || shown > 0;
+        });
+
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+    </script>
+}

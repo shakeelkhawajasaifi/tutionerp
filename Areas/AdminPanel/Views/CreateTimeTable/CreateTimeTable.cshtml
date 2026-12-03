@@ -1,0 +1,335 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Models.Createtimetable
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using ErpsoftwareTution.Areas.AdminPanel.Controllers
+@{
+    ViewData["Title"] = "Create Time Table";
+    var list = (ViewBag.TimetableList as IEnumerable<TimeTableRow>) ?? new List<TimeTableRow>();
+    var days = (ViewBag.Days as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+    var classes = (ViewBag.Classes as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+
+    int total = list.Select(x => x.TimetableId).Distinct().Count();
+    int rowTotal = list.Count();
+    bool hasErrors = !ViewData.ModelState.IsValid;
+    var prevClassId = ViewBag.SelectedClassId?.ToString() ?? "";
+    var prevDay = ViewBag.SelectedDay?.ToString() ?? Model.Timetableday ?? "";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<style>
+    /* 7 columns: badge, day, class, batch, subject, teacher, actions */
+    #tmPage {
+        --cols: 2.2rem minmax(0,.8fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr) 8rem;
+    }
+
+    /* Same timetable ke extra rows (multiple subjects) subtle dikhen */
+    #tmPage .cm-row.is-sub { opacity: .78; }
+    #tmPage .cm-row.is-sub .cm-badge { opacity: .35; }
+
+    @@media (max-width: 767px) {
+        #tmPage .cm-row:has(.tm-cell) .cm-badge { grid-row: 1 / span 5; }
+    }
+</style>
+
+<div class="cm cm-fit" id="tmPage">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cm-toast" id="cmToast" role="status">
+            <span>@TempData["Success"]</span>
+            <button type="button" aria-label="Close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger py-2">@TempData["Error"]</div>
+    }
+
+    <header class="cm-head">
+        <div>
+            <h1>Create Time Table</h1>
+            <p>Day select karo, phir class aur uski batch — subject-teacher mapping apne aap list me aa jayega.</p>
+        </div>
+        <div class="tm-side">
+            <div class="cm-count"><b class="num">@total</b> @(total == 1 ? "timetable" : "timetables")</div>
+            <button type="button" class="tm-add" id="tmAdd">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Create Timetable
+            </button>
+        </div>
+    </header>
+
+    <!-- LIST -->
+    <section aria-label="Existing timetables">
+        <div class="cm-tools">
+            <div class="cm-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input id="tmSearch" type="search" class="form-control" placeholder="Search by day, class, batch, subject or teacher" aria-label="Search timetables" />
+            </div>
+        </div>
+
+        @if (rowTotal > 0)
+        {
+            <div class="tm-head tm-cols" aria-hidden="true">
+                <span></span>
+                <span>Day</span>
+                <span>Class</span>
+                <span>Batch</span>
+                <span>Subject</span>
+                <span>Teacher</span>
+                <span class="tm-actions">Actions</span>
+            </div>
+        }
+
+        <div class="cm-list" id="tmList">
+            @if (rowTotal > 0)
+            {
+                int i = 0;
+                int prevId = 0;
+                foreach (var m in list)
+                {
+                    bool firstOfGroup = m.TimetableId != prevId;
+                    prevId = m.TimetableId;
+                    var initial = string.IsNullOrEmpty(m.Day) ? "?" : m.Day.Substring(0, 1).ToUpper();
+                    <article class="cm-row @(firstOfGroup ? "" : "is-sub")" data-tt="@m.TimetableId" style="--i:@(i++)"
+                             data-search="@(((m.Day ?? "") + " " + m.ClassName + " " + m.BatchName + " " + m.SubjectName + " " + m.TeacherName).ToLower())">
+                        <div class="cm-badge num" title="@m.Day">@initial</div>
+                        <div class="tm-cell" data-label="Day">@m.Day</div>
+                        <div class="tm-cell" data-label="Class">@(string.IsNullOrEmpty(m.ClassName) ? "-" : m.ClassName)</div>
+                        <div class="tm-cell" data-label="Batch">@m.BatchName</div>
+                        <div class="tm-cell" data-label="Subject">@m.SubjectName</div>
+                        <div class="tm-cell teacher" data-label="Teacher">@m.TeacherName</div>
+                        <div class="cm-acts">
+                            @if (firstOfGroup)
+                            {
+                                <button type="button" class="cm-act js-edit" data-id="@m.TimetableId">Edit</button>
+                                <button type="button" class="cm-act del"
+                                        data-bs-toggle="modal" data-bs-target="#tmDelete"
+                                        data-id="@m.TimetableId" data-name="@m.Day (Batch: @m.BatchName)">
+                                    Delete
+                                </button>
+                            }
+                        </div>
+                    </article>
+                }
+            }
+            else
+            {
+                <div class="cm-empty"><b>No timetable yet</b>Use "Create Timetable" to build the first one.</div>
+            }
+        </div>
+        <div class="cm-empty" id="tmNoMatch" hidden><b>No match</b>Try a different search term.</div>
+    </section>
+</div>
+
+<!-- ADD / EDIT POPUP -->
+<div class="modal fade cm-modal" id="tmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="cm-form-top">
+                <h2 id="tmModalTitle">Create timetable</h2>
+                <small id="tmModalSub">Pick a day, class and batch.</small>
+                <button type="button" class="cm-x" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body cm-form-body">
+                @if (hasErrors)
+                {
+                    <div class="text-danger fw-semibold small mb-2">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@e.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form id="tmForm" asp-area="AdminPanel" asp-controller="CreateTimeTable" asp-action="CreateTimeTable" method="post" class="d-grid gap-2">
+                    <input type="hidden" name="TimetableId" id="TimetableId" value="@Model.TimetableId" />
+
+                    <div>
+                        <label for="Timetableday">Day</label>
+                        <select name="Timetableday" id="Timetableday" class="form-select" required>
+                            <option value="">Select Day</option>
+                            @foreach (var d in days)
+                            {
+                                <option value="@d.Value" selected="@(prevDay == d.Value)">@d.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="ClassId">Class</label>
+                        <select name="TempClassId" id="ClassId" class="form-select" required>
+                            <option value="">Select Class</option>
+                            @foreach (var c in classes)
+                            {
+                                <option value="@c.Value" selected="@(prevClassId == c.Value)">@c.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="Batchid">Batch</label>
+                        <select name="Batchid" id="Batchid" class="form-select" required>
+                            <option value="">Select Class First</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-1">
+                        <button type="submit" id="tmSubmit" class="cm-btn">Save timetable</button>
+                        <a href="#" class="cm-cancel" data-bs-dismiss="modal">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete confirmation -->
+<div class="modal fade" id="tmDelete" tabindex="-1" aria-labelledby="tmDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <form asp-area="AdminPanel" asp-controller="CreateTimeTable" asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="tmDeleteId" />
+                <div class="modal-body">
+                    <h5 id="tmDeleteTitle" class="fw-bold mb-2">Delete this timetable?</h5>
+                    <p class="text-secondary"><strong id="tmDeleteName"></strong> will be removed. This can't be undone.</p>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-light fw-semibold" data-bs-dismiss="modal">Keep</button>
+                        <button type="submit" class="btn btn-danger fw-semibold">Delete</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var createUrl     = '@Url.Action("CreateTimeTable", "CreateTimeTable", new { area = "AdminPanel" })';
+        var updateUrl     = '@Url.Action("UpdateTimeTable", "CreateTimeTable", new { area = "AdminPanel" })';
+        var getUrl        = '@Url.Action("GetTimeTable", "CreateTimeTable", new { area = "AdminPanel" })';
+        var getBatchesUrl = '@Url.Action("GetBatches", "CreateTimeTable", new { area = "AdminPanel" })';
+
+        var form        = document.getElementById('tmForm');
+        var modalEl     = document.getElementById('tmModal');
+        var modal       = new bootstrap.Modal(modalEl);
+        var daySelect   = document.getElementById('Timetableday');
+        var classSelect = document.getElementById('ClassId');
+        var batchSelect = document.getElementById('Batchid');
+
+        // Page ki height screen jitni, sirf list scroll hogi
+        function fitPage() {
+            var el = document.getElementById('tmPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(360, window.innerHeight - top) + 'px');
+            el.style.maxHeight = 'none';
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+        window.addEventListener('load', fitPage);
+
+        function setMode(isEdit) {
+            form.action = isEdit ? updateUrl : createUrl;
+            modalEl.classList.toggle('is-edit', isEdit);
+            document.getElementById('tmModalTitle').textContent = isEdit ? 'Edit timetable' : 'Create timetable';
+            document.getElementById('tmModalSub').textContent = isEdit ? 'Change day / batch and save.' : 'Pick a day, class and batch.';
+            document.getElementById('tmSubmit').textContent = isEdit ? 'Update timetable' : 'Save timetable';
+            document.querySelectorAll('.cm-row').forEach(function (r) { r.classList.remove('is-current'); });
+        }
+
+        function loadBatches(classId, selectedBatchId) {
+            batchSelect.innerHTML = '<option value="">Loading...</option>';
+            if (!classId) {
+                batchSelect.innerHTML = '<option value="">Select Class First</option>';
+                return;
+            }
+            fetch(getBatchesUrl + '?classId=' + classId)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    batchSelect.innerHTML = '<option value="">Select Batch</option>';
+                    data.forEach(function (b) {
+                        var opt = document.createElement('option');
+                        opt.value = b.value;
+                        opt.text = b.text;
+                        if (selectedBatchId && b.value == selectedBatchId) opt.selected = true;
+                        batchSelect.appendChild(opt);
+                    });
+                });
+        }
+
+        classSelect.addEventListener('change', function () { loadBatches(this.value); });
+
+        // Add button -> khali popup
+        document.getElementById('tmAdd').addEventListener('click', function () {
+            form.reset();
+            document.getElementById('TimetableId').value = "0";
+            daySelect.value = "";
+            classSelect.value = "";
+            batchSelect.innerHTML = '<option value="">Select Class First</option>';
+            setMode(false);
+            modal.show();
+        });
+
+        // Edit button -> data bhara popup
+        document.querySelectorAll('.js-edit').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                fetch(getUrl + '?id=' + btn.dataset.id, { credentials: 'same-origin' })
+                    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+                    .then(function (data) {
+                        form.reset();
+                        document.getElementById('TimetableId').value = data.timetableId;
+                        daySelect.value = data.timetableday;
+                        classSelect.value = data.classId;
+                        loadBatches(data.classId, data.batchid);
+
+                        setMode(true);
+                        document.querySelectorAll('[data-tt="' + data.timetableId + '"]').forEach(function (r) { r.classList.add('is-current'); });
+                        modal.show();
+                    })
+                    .catch(function () { alert('Could not load. Please refresh and try again.'); });
+            });
+        });
+
+        // Popup band hone par highlight hata do
+        modalEl.addEventListener('hidden.bs.modal', function () {
+            document.querySelectorAll('.cm-row').forEach(function (r) { r.classList.remove('is-current'); });
+        });
+
+        // Validation fail hone par popup dobara kholo
+        @if (hasErrors)
+        {
+                <text>
+                    setMode(@(Model.TimetableId > 0 ? "true" : "false"));
+                    if (classSelect.value) { loadBatches(classSelect.value, '@Model.Batchid'); }
+                    modal.show();
+                </text>
+        }
+
+        // Delete modal fill
+        document.getElementById('tmDelete').addEventListener('show.bs.modal', function (e) {
+            var b = e.relatedTarget;
+            document.getElementById('tmDeleteName').textContent = b.dataset.name;
+            document.getElementById('tmDeleteId').value = b.dataset.id;
+        });
+
+        // Live search
+        var rows = document.querySelectorAll('#tmList .cm-row');
+        document.getElementById('tmSearch').addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase(), shown = 0;
+            rows.forEach(function (r) {
+                var ok = r.dataset.search.indexOf(q) > -1;
+                r.style.display = ok ? '' : 'none';
+                if (ok) shown++;
+            });
+            document.getElementById('tmNoMatch').hidden = rows.length === 0 || shown > 0;
+        });
+
+        // Toast auto-hide
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+    </script>
+}

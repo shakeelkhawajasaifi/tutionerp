@@ -1,0 +1,296 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Models.Batchtimeassign
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using ErpsoftwareTution.Areas.AdminPanel.Controllers
+@{
+    ViewData["Title"] = "Batch Timing";
+    var list = (ViewBag.TimeList as IEnumerable<BatchTimeRow>) ?? new List<BatchTimeRow>();
+    var batches = (ViewBag.Batches as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+    var zones = (ViewBag.TimeZones as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+    string defaultTz = ViewBag.DefaultTz as string ?? "";
+    int total = list.Count();
+    bool hasErrors = !ViewData.ModelState.IsValid;   // create fail hua to popup dobara khul jaye
+
+    string startVal = hasErrors ? Model.StartTime.ToString("hh\\:mm") : "";
+    string endVal = hasErrors ? Model.EndTime.ToString("hh\\:mm") : "";
+    string selTz = !string.IsNullOrEmpty(Model.TimeZoneId) ? Model.TimeZoneId : defaultTz;
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<style>
+    .bt-wrap { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .bt-wrap .table { margin: 0; }
+    .bt-wrap thead th { position: sticky; top: 0; z-index: 2; }
+    .bt-table td { vertical-align: middle; }
+    .bt-class { display: inline-block; background: var(--pencil); color: #14213d; border-radius: 999px; padding: .2rem .75rem; font-weight: 600; font-size: .85rem; }
+    .bt-time { font-weight: 700; white-space: nowrap; }
+    .bt-zone { color: #6b7280; font-size: .85rem; }
+</style>
+
+<div class="cm cm-fit" id="tmPage">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cm-toast" id="cmToast" role="status">
+            <span>@TempData["Success"]</span>
+            <button type="button" aria-label="Close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <!-- HERO -->
+    <header class="pg-hero">
+        <div class="pg-crumb"><span>Admin</span><span>Batch timing</span></div>
+        <div class="pg-hero-row">
+            <div>
+                <h1>Batch timing</h1>
+                <p>Set each batch's timing in its own country's local time.</p>
+            </div>
+            <div class="pg-hero-side">
+                <div class="pg-chip"><b>@total</b>@(total == 1 ? "timing" : "timings")</div>
+                <button type="button" class="pg-cta" id="tmAdd">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                    Add timing
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LIST -->
+    <section aria-label="Batch timings">
+        <div class="cm-tools">
+            <div class="cm-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input id="tmSearch" type="search" class="form-control" placeholder="Search by batch, class or time zone" aria-label="Search batch timings" />
+            </div>
+        </div>
+
+        @if (total > 0)
+        {
+            <div class="bt-wrap">
+                <table class="table table-hover bt-table" id="tmTable">
+                    <thead>
+                        <tr>
+                            <th>Batch</th>
+                            <th>Class</th>
+                            <th>Time</th>
+                            <th>Time zone</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var b in list)
+                        {
+                            <tr data-search="@(((b.BatchName ?? "") + " " + b.ClassName + " " + b.TimeZoneName + " " + b.TimeText).ToLower())">
+                                <td class="fw-semibold">@b.BatchName</td>
+                                <td><span class="bt-class">@(string.IsNullOrEmpty(b.ClassName) ? "-" : b.ClassName)</span></td>
+                                <td class="bt-time">@b.TimeText</td>
+                                <td class="bt-zone">@b.TimeZoneName</td>
+                                <td class="text-end text-nowrap">
+                                    <div class="cm-acts justify-content-end">
+                                        <button type="button" class="cm-act js-edit" data-id="@b.BatchTimeid">Edit</button>
+                                        <button type="button" class="cm-act del"
+                                                data-bs-toggle="modal" data-bs-target="#tmDelete"
+                                                data-id="@b.BatchTimeid" data-name="@b.BatchName (@b.TimeText)">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="cm-empty" id="tmNoMatch" hidden><b>No match</b>Try a different batch, class or time zone.</div>
+        }
+        else
+        {
+            <div class="cm-empty"><b>No timings yet</b>Use "Add timing" to set your first batch time.</div>
+        }
+    </section>
+</div>
+
+<!-- ADD / EDIT POPUP (ek hi form dono ke liye) -->
+<div class="modal fade cm-modal" id="tmModal" tabindex="-1" aria-labelledby="tmModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="cm-form-top">
+                <h2 id="tmModalTitle">Add batch timing</h2>
+                <small id="tmModalSub">It will appear in the list right away.</small>
+                <button type="button" class="cm-x" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body cm-form-body">
+                @if (hasErrors)
+                {
+                    <div class="text-danger fw-bold mb-3">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@e.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form id="tmForm" asp-area="AdminPanel" asp-controller="BatchTimeAssign" asp-action="CreateTime" method="post" class="d-grid gap-3">
+                    <input type="hidden" name="BatchTimeid" value="@Model.BatchTimeid" />
+
+                    <div>
+                        <label class="form-label">Batch *</label>
+                        <select name="Batchid" class="form-select" required>
+                            <option value="">Select batch</option>
+                            @foreach (var c in batches)
+                            {
+                                <option value="@c.Value" selected="@(Model.Batchid?.ToString() == c.Value)">@c.Text</option>
+                            }
+                        </select>
+                        @if (!batches.Any())
+                        {
+                            <small class="text-danger">No batches found. Please create a batch first.</small>
+                        }
+                    </div>
+
+                    <div>
+                        <label class="form-label">Time zone (country) *</label>
+                        <select name="TimeZoneId" class="form-select" required>
+                            @foreach (var z in zones)
+                            {
+                                <option value="@z.Value" selected="@(selTz == z.Value)">@z.Text</option>
+                            }
+                        </select>
+                        <small class="text-muted">Start and end time below are in this time zone.</small>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label">Start time *</label>
+                            <input type="time" name="StartTime" value="@startVal" class="form-control" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">End time *</label>
+                            <input type="time" name="EndTime" value="@endVal" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="submit" id="tmSubmit" class="cm-btn">Save timing</button>
+                        <a href="#" class="cm-cancel" data-bs-dismiss="modal">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION -->
+<div class="modal fade" id="tmDelete" tabindex="-1" aria-labelledby="tmDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-area="AdminPanel" asp-controller="BatchTimeAssign" asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="tmDeleteId" />
+                <div class="modal-body p-4">
+                    <h5 id="tmDeleteTitle" class="fw-bold mb-2">Delete this timing?</h5>
+                    <p class="mb-4 text-secondary"><strong id="tmDeleteName"></strong> will be removed. This can't be undone.</p>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-light fw-semibold" data-bs-dismiss="modal">Keep timing</button>
+                        <button type="submit" class="btn btn-danger fw-semibold">Delete timing</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var createUrl = '@Url.Action("CreateTime", "BatchTimeAssign", new { area = "AdminPanel" })';
+        var updateUrl = '@Url.Action("UpdateTime", "BatchTimeAssign", new { area = "AdminPanel" })';
+        var getUrl    = '@Url.Action("GetTime", "BatchTimeAssign", new { area = "AdminPanel" })';
+
+        var form    = document.getElementById('tmForm');
+        var modalEl = document.getElementById('tmModal');
+        var modal   = new bootstrap.Modal(modalEl);
+
+        // Page ki height screen jitni fix (cm-fit)
+        function fitPage() {
+            var el = document.getElementById('tmPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(420, window.innerHeight - top) + 'px');
+            el.style.maxHeight = 'none';
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+
+        function setMode(isEdit) {
+            form.action = isEdit ? updateUrl : createUrl;
+            modalEl.classList.toggle('is-edit', isEdit);
+            document.getElementById('tmModalTitle').textContent = isEdit ? 'Edit batch timing' : 'Add batch timing';
+            document.getElementById('tmModalSub').textContent = isEdit ? 'Change the details and save.' : 'It will appear in the list right away.';
+            document.getElementById('tmSubmit').textContent = isEdit ? 'Update timing' : 'Save timing';
+        }
+
+        // Add
+        document.getElementById('tmAdd').addEventListener('click', function () {
+            form.reset();
+            setMode(false);
+            modal.show();
+        });
+
+        // Edit: data laao aur form bharo
+        document.querySelectorAll('.js-edit').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                fetch(getUrl + '?id=' + btn.dataset.id, { credentials: 'same-origin' })
+                    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+                    .then(function (data) {
+                        form.reset();
+                        var map = {};
+                        Array.prototype.forEach.call(form.elements, function (el) {
+                            if (el.name) map[el.name.toLowerCase()] = el;
+                        });
+                        Object.keys(data).forEach(function (k) {
+                            var el = map[k.toLowerCase()];
+                            if (el) el.value = data[k] == null ? '' : data[k];
+                        });
+                        setMode(true);
+                        modal.show();
+                    })
+                    .catch(function () { alert('Could not load this timing. Please refresh and try again.'); });
+            });
+        });
+
+        // Create fail hua tha to popup wapas kholo
+        @if (hasErrors)
+        {
+            <text>setMode(false); modal.show();</text>
+        }
+
+        // Delete modal
+        document.getElementById('tmDelete').addEventListener('show.bs.modal', function (e) {
+            var b = e.relatedTarget;
+            document.getElementById('tmDeleteName').textContent = b.dataset.name;
+            document.getElementById('tmDeleteId').value = b.dataset.id;
+        });
+
+        // Live search
+        var rows = document.querySelectorAll('#tmTable tbody tr');
+        document.getElementById('tmSearch').addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase(), shown = 0;
+            rows.forEach(function (r) {
+                var ok = r.dataset.search.indexOf(q) > -1;
+                r.style.display = ok ? '' : 'none';
+                if (ok) shown++;
+            });
+            var nm = document.getElementById('tmNoMatch');
+            if (nm) nm.hidden = rows.length === 0 || shown > 0;
+        });
+
+        // Auto-hide success message
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+    </script>
+}

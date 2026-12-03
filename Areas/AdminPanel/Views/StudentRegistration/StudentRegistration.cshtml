@@ -1,0 +1,342 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Models.StudentRegistration
+@{
+    ViewData["Title"] = "Manage Students";
+    var list = (ViewBag.StudentList as IEnumerable<ErpsoftwareTution.Areas.AdminPanel.Models.StudentRegistration>)
+               ?? new List<ErpsoftwareTution.Areas.AdminPanel.Models.StudentRegistration>();
+    int total = list.Count();
+    string dob = Model.DateOfBirth == default ? "" : Model.DateOfBirth.ToString("yyyy-MM-dd");
+    bool hasErrors = !ViewData.ModelState.IsValid;
+    var classes = (ViewBag.Classes as IEnumerable<SelectListItem>) ?? new List<SelectListItem>();
+}
+
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<!-- Sirf zaruri CSS: baaki sab Bootstrap classes se -->
+<style>
+    .sd-avatar { width: 40px; height: 40px; object-fit: cover; }
+    #sdModal .form-control, #sdModal .form-select { border-color: #dfe3ea; border-radius: 8px; }
+    #sdModal .form-control:focus, #sdModal .form-select:focus { border-color: #000; box-shadow: none; }
+    #sdSearch:focus { border-color: #000; box-shadow: none; }
+</style>
+
+<div class="container-fluid py-4" id="sdPage">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" id="cmToast" role="status">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <!-- Header -->
+    <header class="bg-white border rounded-4 p-3 p-md-4 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <span class="bg-dark text-white rounded-3 d-inline-flex align-items-center justify-content-center" style="width:50px;height:50px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            </span>
+            <div>
+                <div class="small text-secondary">Admin / Students</div>
+                <h1 class="h4 fw-bold m-0">Students</h1>
+                <p class="text-secondary small m-0">Enroll students and manage their details.</p>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="border rounded-pill px-3 py-2 small"><b>@total</b> @(total == 1 ? "student" : "students")</span>
+            <button type="button" class="btn btn-dark px-3" id="sdAdd">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="me-1" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Add student
+            </button>
+        </div>
+    </header>
+
+    <!-- List -->
+    <section aria-label="Existing students">
+        <div class="input-group mb-3" style="max-width: 420px;">
+            <span class="input-group-text bg-white">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            </span>
+            <input id="sdSearch" type="search" class="form-control" placeholder="Search by name, class, phone or email" aria-label="Search students" />
+        </div>
+
+        @if (total > 0)
+        {
+            <div class="bg-white border rounded-4 overflow-hidden">
+                <div class="table-responsive" style="max-height: 65vh;">
+                    <table class="table table-hover align-middle mb-0" id="sdTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th></th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Parent</th>
+                                <th>Parent phone</th>
+                                <th>Email</th>
+                                <th>Registered</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var s in list)
+                            {
+                                <tr data-search="@(((s.FullName ?? "") + " " + (s.ClassMaster?.classname ?? "") + " " + s.ParentPhone + " " + s.StudentPhone + " " + s.Email).ToLower())">
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(s.ProfileImagePath))
+                                        {
+                                            <img src="@s.ProfileImagePath" class="sd-avatar rounded-circle border" alt="" />
+                                        }
+                                        else
+                                        {
+                                            <span class="sd-avatar rounded-circle border bg-light fw-bold d-inline-flex align-items-center justify-content-center">@char.ToUpper(s.FullName?.FirstOrDefault() ?? '?')</span>
+                                        }
+                                    </td>
+                                    <td class="fw-semibold">@s.FullName</td>
+                                    <td>@s.ClassMaster?.classname @(string.IsNullOrEmpty(s.Board) ? "" : "(" + s.Board + ")")</td>
+                                    <td>@s.ParentName</td>
+                                    <td>@s.ParentPhone</td>
+                                    <td>@s.Email</td>
+                                    <td class="text-nowrap">@s.RegistrationDate.ToString("dd MMM yyyy")</td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-dark js-edit" data-id="@s.StudentId">Edit</button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                data-bs-toggle="modal" data-bs-target="#sdDelete"
+                                                data-id="@s.StudentId" data-name="@s.FullName">
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="text-center text-secondary border rounded-4 bg-white p-5 mt-3" id="sdNoMatch" hidden><b class="d-block text-dark">No match</b>Try a different name, class, phone or email.</div>
+        }
+        else
+        {
+            <div class="text-center text-secondary border rounded-4 bg-white p-5"><b class="d-block text-dark">No students yet</b>Use "Add student" to enroll your first student.</div>
+        }
+    </section>
+</div>
+
+<!-- ADD / EDIT POPUP -->
+<div class="modal fade" id="sdModal" tabindex="-1" aria-labelledby="sdModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title h5 fw-bold" id="sdModalTitle">Add a student</h2>
+                    <small class="text-secondary" id="sdModalSub">It will appear in the list right away.</small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                @if (hasErrors)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@e.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form id="sdForm" asp-area="AdminPanel" asp-controller="StudentRegistration" asp-action="CreateStudent" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="StudentId" value="@Model.StudentId" />
+
+                    <h6 class="fw-bold border-bottom pb-2 mb-3"><span class="badge bg-dark me-2">1</span>Personal details</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Full name *</label>
+                            <input name="FullName" value="@Model.FullName" class="form-control" placeholder="e.g. Rahul Sharma" required autocomplete="off" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Date of birth *</label>
+                            <input type="date" name="DateOfBirth" value="@dob" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Gender *</label>
+                            <select name="Gender" class="form-select" required>
+                                <option value="">Select gender</option>
+                                @foreach (var g in new[] { "Male", "Female", "Other" })
+                                {
+                                    <option value="@g" selected="@(Model.Gender == g)">@g</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Profile photo (max 2 MB)</label>
+                            <input type="file" name="profileImage" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                            <small class="text-secondary" id="photoNote" hidden>Current photo is kept unless you choose a new one.</small>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold border-bottom pb-2 mb-3"><span class="badge bg-dark me-2">2</span>Academic details</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Class / standard *</label>
+                            <select name="classmasterid" class="form-select" required>
+                                <option value="">Select class</option>
+                                @foreach (var c in classes)
+                                {
+                                    <option value="@c.Value" selected="@(Model.classmasterid.ToString() == c.Value)">@c.Text</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Board</label>
+                            <select name="Board" class="form-select">
+                                <option value="">Select board</option>
+                                @foreach (var b in new[] { "CBSE", "ICSE", "State Board", "Other" })
+                                {
+                                    <option value="@b" selected="@(Model.Board == b)">@b</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">School / college name</label>
+                            <input name="SchoolName" value="@Model.SchoolName" class="form-control" placeholder="School name" autocomplete="off" />
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold border-bottom pb-2 mb-3"><span class="badge bg-dark me-2">3</span>Contact and guardian</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Parent / guardian name *</label>
+                            <input name="ParentName" value="@Model.ParentName" class="form-control" placeholder="Father / mother name" required autocomplete="off" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Parent phone number *</label>
+                            <input name="ParentPhone" value="@Model.ParentPhone" class="form-control" placeholder="+91 XXXXX XXXXX" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Student phone (optional)</label>
+                            <input name="StudentPhone" value="@Model.StudentPhone" class="form-control" placeholder="+91 XXXXX XXXXX" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Complete address *</label>
+                            <input name="Address" value="@Model.Address" class="form-control" placeholder="Street, city, state" required autocomplete="off" />
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold border-bottom pb-2 mb-3"><span class="badge bg-dark me-2">4</span>Portal login</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Student email *</label>
+                            <input type="email" name="Email" value="@Model.Email" class="form-control" placeholder="student@example.com" required autocomplete="off" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Password * <span id="pwNote" class="text-secondary fw-normal" hidden>(leave blank to keep current)</span></label>
+                            <input type="password" name="Password" id="sdPassword" class="form-control" placeholder="Choose a password" required autocomplete="new-password" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                        <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="sdSubmit" class="btn btn-dark px-4">Save student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION -->
+<div class="modal fade" id="sdDelete" tabindex="-1" aria-labelledby="sdDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <form asp-area="AdminPanel" asp-controller="StudentRegistration" asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="sdDeleteId" />
+                <div class="modal-body p-4 text-center">
+                    <h5 id="sdDeleteTitle" class="fw-bold mb-2">Delete this student?</h5>
+                    <p class="mb-4 text-secondary"><strong id="sdDeleteName"></strong> will be removed. This can't be undone.</p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-light border fw-semibold px-4" data-bs-dismiss="modal">Keep</button>
+                        <button type="submit" class="btn btn-danger fw-semibold px-4">Delete</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var createUrl = '@Url.Action("CreateStudent", "StudentRegistration", new { area = "AdminPanel" })';
+        var updateUrl = '@Url.Action("UpdateStudent", "StudentRegistration", new { area = "AdminPanel" })';
+        var getUrl    = '@Url.Action("GetStudent", "StudentRegistration", new { area = "AdminPanel" })';
+
+        var form    = document.getElementById('sdForm');
+        var modalEl = document.getElementById('sdModal');
+        var modal   = new bootstrap.Modal(modalEl);
+
+        function setMode(isEdit) {
+            form.action = isEdit ? updateUrl : createUrl;
+            modalEl.classList.toggle('is-edit', isEdit);
+            document.getElementById('sdModalTitle').textContent = isEdit ? 'Edit student' : 'Add a student';
+            document.getElementById('sdModalSub').textContent = isEdit ? 'Change the details and save.' : 'It will appear in the list right away.';
+            document.getElementById('sdSubmit').textContent = isEdit ? 'Update student' : 'Save student';
+            document.getElementById('pwNote').hidden = !isEdit;
+            document.getElementById('photoNote').hidden = !isEdit;
+            document.getElementById('sdPassword').required = !isEdit;
+        }
+
+        document.getElementById('sdAdd').addEventListener('click', function () {
+            form.reset();
+            setMode(false);
+            modal.show();
+        });
+
+        document.querySelectorAll('.js-edit').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                fetch(getUrl + '?id=' + btn.dataset.id, { credentials: 'same-origin' })
+                    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+                    .then(function (data) {
+                        form.reset();
+                        var map = {};
+                        Array.prototype.forEach.call(form.elements, function (el) {
+                            if (el.name) map[el.name.toLowerCase()] = el;
+                        });
+                        Object.keys(data).forEach(function (k) {
+                            var el = map[k.toLowerCase()];
+                            if (el && el.type !== 'file') el.value = data[k] == null ? '' : data[k];
+                        });
+                        setMode(true);
+                        modal.show();
+                    })
+                    .catch(function () { alert('Could not load this student. Please refresh and try again.'); });
+            });
+        });
+
+        @if (hasErrors)
+        {
+                <text>setMode(false); modal.show();</text>
+        }
+
+        document.getElementById('sdDelete').addEventListener('show.bs.modal', function (e) {
+            var b = e.relatedTarget;
+            document.getElementById('sdDeleteName').textContent = b.dataset.name;
+            document.getElementById('sdDeleteId').value = b.dataset.id;
+        });
+
+        var rows = document.querySelectorAll('#sdTable tbody tr');
+        document.getElementById('sdSearch').addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase(), shown = 0;
+            rows.forEach(function (r) {
+                var ok = r.dataset.search.indexOf(q) > -1;
+                r.style.display = ok ? '' : 'none';
+                if (ok) shown++;
+            });
+            var nm = document.getElementById('sdNoMatch');
+            if (nm) nm.hidden = rows.length === 0 || shown > 0;
+        });
+
+        var t = document.getElementById('cmToast');
+        if (t) setTimeout(function () { t.remove(); }, 4000);
+    </script>
+}

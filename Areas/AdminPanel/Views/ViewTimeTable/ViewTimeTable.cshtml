@@ -1,0 +1,204 @@
+﻿@model ErpsoftwareTution.Areas.AdminPanel.Controllers.TimeTableViewVM
+@{
+    ViewData["Title"] = "View Time Table";
+    var t = Model.Tuition;
+
+    // Logo path: DB me jaisa save hota hai usi hisaab se yahan badlo
+    string? logoUrl = null;
+    if (!string.IsNullOrWhiteSpace(t?.Logo))
+    {
+        logoUrl = (t.Logo.StartsWith("http") || t.Logo.StartsWith("/")) ? t.Logo : "/uploads/logo/" + t.Logo;
+    }
+    var fileName = ("Timetable_" + Model.ClassName + "_" + Model.BatchName).Replace(" ", "_");
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="~/css/admin-theme.css" rel="stylesheet" />
+
+<div class="cm cm-fit" id="ttPage">
+
+    <header class="cm-head">
+        <div>
+            <h1>View Time Table</h1>
+            <p>Class aur batch select karke Search karo, phir print ya PDF download karo.</p>
+        </div>
+        @if (Model.Searched && Model.Days.Any())
+        {
+            <div class="tm-side">
+                <button type="button" class="tm-add" id="ttPrintBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z" /></svg>
+                    Print
+                </button>
+                <button type="button" class="tm-add" id="ttPdfBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" /></svg>
+                    Download PDF
+                </button>
+            </div>
+        }
+    </header>
+
+    <section aria-label="Timetable">
+
+        <!-- FILTER -->
+        <form method="get" asp-area="AdminPanel" asp-controller="ViewTimeTable" asp-action="ViewTimeTable" class="tt-filter">
+            <div>
+                <label for="ClassId">Class</label>
+                <select name="classId" id="ClassId" class="form-select" required>
+                    <option value="">Select Class</option>
+                    @foreach (var c in Model.Classes)
+                    {
+                        <option value="@c.Value" selected="@(Model.ClassId.ToString() == c.Value)">@c.Text</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label for="BatchId">Batch</label>
+                <select name="batchId" id="BatchId" class="form-select" required>
+                    <option value="">@(Model.ClassId > 0 ? "Select Batch" : "Select Class First")</option>
+                    @foreach (var b in Model.Batches)
+                    {
+                        <option value="@b.Value" selected="@(Model.BatchId.ToString() == b.Value)">@b.Text</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="tm-add tt-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                Search
+            </button>
+        </form>
+
+        <!-- RESULT -->
+        <div class="tt-scroll">
+            @if (!Model.Searched)
+            {
+                <div class="cm-empty"><b>Timetable dekhne ke liye</b>Class aur batch select karke Search dabao.</div>
+            }
+            else if (!Model.Days.Any())
+            {
+                <div class="cm-empty"><b>Timetable nahi mila</b>@Model.ClassName / @Model.BatchName ka timetable abhi create nahi hua hai.</div>
+            }
+            else
+            {
+                <div class="tt-sheet" id="ttSheet">
+
+                    <!-- Header: tuition ka logo + naam -->
+                    <div class="tt-head">
+                        @if (logoUrl != null)
+                        {
+                            <img class="tt-logo" src="@logoUrl" alt="Logo" crossorigin="anonymous" />
+                        }
+                        <div class="tt-inst">
+                            <h2>@(t?.TuitionName ?? "Tuition")</h2>
+                            @if (!string.IsNullOrWhiteSpace(t?.Address))
+                            {
+                                <div>@t.Address</div>
+                            }
+                            <div class="tt-contact">
+                                @if (!string.IsNullOrWhiteSpace(t?.ContactNumber)) { <span>Ph: @t.ContactNumber</span> }
+                                @if (!string.IsNullOrWhiteSpace(t?.Email)) { <span>@t.Email</span> }
+                                @if (!string.IsNullOrWhiteSpace(t?.Website)) { <span>@t.Website</span> }
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(t?.RegistrationNumber))
+                            {
+                                <div class="tt-reg">Reg. No: @t.RegistrationNumber</div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="tt-title">
+                        <b>TIME TABLE</b>
+                        <span>Class: <strong>@Model.ClassName</strong></span>
+                        <span>Batch: <strong>@Model.BatchName</strong></span>
+                    </div>
+
+                    <table class="tt-table">
+                        <thead>
+                            <tr>
+                                <th style="width:18%">Day</th>
+                                <th>Subject</th>
+                                <th>Teacher</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var d in Model.Days)
+                            {
+                                var items = d.Items.Any() ? d.Items : new List<ErpsoftwareTution.Areas.AdminPanel.Controllers.TtEntry> { new() { Subject = "-", Teacher = "-" } };
+                                for (int k = 0; k < items.Count; k++)
+                                {
+                                    <tr>
+                                        @if (k == 0)
+                                        {
+                                            <td class="tt-day" rowspan="@items.Count">@d.Day</td>
+                                        }
+                                        <td>@items[k].Subject</td>
+                                        <td>@items[k].Teacher</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="tt-foot">
+                        <span>Generated on @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</span>
+                        <span>@(t?.TuitionName)</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        var getBatchesUrl = '@Url.Action("GetBatches", "ViewTimeTable", new { area = "AdminPanel" })';
+        var classSelect = document.getElementById('ClassId');
+        var batchSelect = document.getElementById('BatchId');
+
+        function fitPage() {
+            var el = document.getElementById('ttPage');
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            el.style.setProperty('--fit-h', Math.max(360, window.innerHeight - top) + 'px');
+            el.style.maxHeight = 'none';
+        }
+        fitPage();
+        window.addEventListener('resize', fitPage);
+        window.addEventListener('load', fitPage);
+
+        // Class badalne par batches load
+        classSelect.addEventListener('change', function () {
+            batchSelect.innerHTML = '<option value="">Loading...</option>';
+            if (!this.value) { batchSelect.innerHTML = '<option value="">Select Class First</option>'; return; }
+            fetch(getBatchesUrl + '?classId=' + this.value)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    batchSelect.innerHTML = '<option value="">Select Batch</option>';
+                    data.forEach(function (b) {
+                        var opt = document.createElement('option');
+                        opt.value = b.value; opt.text = b.text;
+                        batchSelect.appendChild(opt);
+                    });
+                });
+        });
+
+        // Print
+        var pb = document.getElementById('ttPrintBtn');
+        if (pb) pb.addEventListener('click', function () { window.print(); });
+
+        // PDF download
+        var pdf = document.getElementById('ttPdfBtn');
+        if (pdf) pdf.addEventListener('click', function () {
+            var sheet = document.getElementById('ttSheet');
+            html2pdf().set({
+                margin: 10,
+                filename: '@fileName' + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'] }
+            }).from(sheet).save();
+        });
+    </script>
+}
